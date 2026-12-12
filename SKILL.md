@@ -94,3 +94,16 @@ Use browser research for current official docs and public market research. For C
 
 ## Final self-check
 Did I use current official docs? Did I isolate RFY cohorts? Are metric names/windows current? Did I identify the actual bottleneck? Does each fix have a measurement and guardrail? Did I avoid unsupported claims and dark patterns? Can a developer act without guessing?
+## Supporting-file loading protocol
+Before a full audit or growth strategy, read these repository files:
+- docs/ROBLOX-DISCOVERY-MODEL.md — current Roblox-specific discovery and metric definitions.
+- docs/SOURCE-QUALITY.md — evidence labels, source hierarchy and prohibited claims.
+- docs/RESEARCH-BASIS.md — research findings, bibliography and transfer limits.
+- workflows/GAME-AUDIT.md — when auditing an experience or competitors.
+- workflows/ANALYTICS-DIAGNOSIS.md — when Creator Analytics or funnel data is available.
+- workflows/EXPERIMENTATION.md — whenever proposing or evaluating a change.
+- templates/game-audit.md and templates/experiment-log.csv — use these structures for persistent deliverables.
+Do not merely mention these files; use their procedures and populate their templates when the task calls for them.
+
+## Persistent working memory for a project
+When the user is building a game over multiple sessions, maintain a project-specific evidence ledger, current baseline, experiment backlog, decisions, and update history in the user's chosen project files/repository. Never overwrite existing work without inspecting it. Preserve historical baselines and annotate platform metric-definition changes. If no persistence destination is authorized, provide copyable artifacts and state that they are not saved.
