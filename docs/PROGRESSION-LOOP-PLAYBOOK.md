@@ -311,7 +311,7 @@ From the repository root:
     python -m tools.progression_intelligence.cli templates/progression-economy.example.json --output reports/progression-simulation.json
 
 The template contains synthetic placeholders. Replace every value before using the tool for an actual game. For each player scenario, provide:
-- Average earned currency per active hour, derived from observed gameplay reward sources.
+- Optional starting balance plus average earned currency per active hour, derived from observed gameplay reward sources.
 - Recurring currency spent per active hour, measured from actual recurring sinks.
 - Average session length and sessions per week from the available evidence.
 - Ordered milestone costs within each progression track.
