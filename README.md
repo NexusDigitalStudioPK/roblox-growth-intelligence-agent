@@ -39,3 +39,9 @@ Roblox's private ranking implementation is not public. Public game pages do not 
 - https://about.roblox.com/publications/solving-content-gap-roblox-game-recommendations-llm-based-profile-generation-reranking
 
 MIT License.
+
+## Operating runbook
+For substantive work, the agent must execute `workflows/GROWTH-OPERATOR-RUNBOOK.md` rather than jumping to generic advice. It covers source validation, player promise, packaging, first-session observation, core loop, progression, social systems, monetization, cohort attribution, bottleneck selection, experiments and post-test learning.
+
+## Current research notes
+The discovery reference is dated and includes current RFY attribution clarifications. The research basis distinguishes Roblox-specific evidence from peer-reviewed studies on other game contexts. Research outside Roblox is used to generate hypotheses, never to claim access to Roblox's private ranking formula.
