@@ -1,0 +1,13 @@
+[project]
+name = "roblox-game-intelligence"
+version = "1.0.0"
+description = "Read-only public Roblox experience metadata collector for growth research"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+roblox-game-intel = "tools.game_intelligence.cli:main"
+
+[tool.setuptools]
+packages = ["tools", "tools.game_intelligence"]
