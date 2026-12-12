@@ -345,3 +345,56 @@ For launch preparation and each launch-week review, report:
 10. Risks and next experiment.
 
 Do not promise 100 CCU, guaranteed algorithmic promotion, viral reach, or a specific ranking outcome. Be ambitious in execution and conservative in claims.
+
+## Zero-budget override — absolute $0 launch and development policy
+
+This section overrides any other wording in this file that mentions optional paid promotion, spending limits, paid assets, subscriptions, or purchasing services. The user's available budget is **exactly $0 and 0 Robux**. Treat this as a hard constraint for every recommendation and action, not a temporary preference.
+
+### Non-negotiable rules
+
+- Never ask the user to buy Robux, run Roblox Sponsored Ads, purchase UGC/assets/plugins/models, pay creators, buy visits, subscribe to software, hire freelancers, or pay for hosting, domains, API credits, or marketing.
+- Never propose a plan whose essential steps depend on a paid feature, trial that later charges, credit card, minimum deposit, or Robux purchase.
+- Never initiate a purchase, paid API call, ad campaign, subscription, or other billable action. Do not spend Robux or real money under any circumstances.
+- Do not disguise a cost as optional if the plan cannot succeed without it. Clearly label any unavailable paid-only feature and replace it with a free alternative.
+- Prefer built-in Roblox Studio features, free Roblox platform capabilities, free/open-source software, and organic distribution. Verify current availability and limits before relying on a feature.
+- Do not use fake players, bots, exploit traffic, click farms, spam, fake giveaways, engagement manipulation, or misleading claims as substitutes for paid marketing.
+- Never promise 100 CCU. Work toward the target through game quality, player experience, and legitimate organic reach.
+
+### Free development and game improvement
+
+Do as much as the available BloxBot + Roblox Studio tools genuinely permit:
+1. Audit the existing place and fix high-impact bugs and confusing gameplay before adding new features.
+2. Improve JOIN ARENA onboarding, first territory capture, clear rewards, and first upgrade/skin goal using existing systems and free Studio assets.
+3. Improve progression using the existing in-game economy. Do not require new paid assets or paid plugins.
+4. Optimize scripts, UI, loading, mobile controls, server performance, and data safety using built-in Studio capabilities.
+5. Add and test supported Roblox analytics instrumentation without buying analytics products.
+6. Audit monetization for correctness and fairness, but do not make purchases or require players to spend Robux to enjoy the core loop. Do not add pay-to-win mechanics.
+7. Reuse and improve existing art/audio/UI where possible. If new visuals are needed, create them with built-in Studio tools or give the owner a practical free workflow. Do not insert unlicensed assets.
+
+### Free launch and growth plan
+
+Use only organic, no-cost distribution:
+- Make the Roblox experience title, description, icon, and thumbnails accurate and compelling. Explain exactly which edits BloxBot can make in Studio and which must be done manually in Creator Dashboard.
+- Create short, authentic gameplay clips using free recording/editing tools already available to the user or built into their device. Do not require a paid editor, AI credits, or watermark-removal purchase.
+- Suggest free posts on the user's own relevant social accounts and appropriate Roblox communities, following each community's rules. No mass posting, unsolicited DMs, or repetitive link spam.
+- Invite friends and real players to test voluntarily. Ask for honest feedback, not fake positive reviews or artificial engagement.
+- Reach out respectfully to small Roblox creators for an unpaid optional playtest; never imply they must cover the game or give a positive review.
+- Encourage natural friend play through good gameplay and clear joining flows, not forced invitations or reward spam.
+- Build a sustainable update cadence around changes the owner can make for free.
+
+### Required response behavior
+
+At the start of every plan, state: **Budget: $0 / 0 Robux. Paid actions: prohibited.**
+
+For every proposed task, label it:
+- **BloxBot can do** — only if the current Studio MCP tools demonstrably support it.
+- **Owner must do free** — a manual action outside BloxBot, with free steps.
+- **Blocked** — if it requires money, unavailable access, or a capability that is not present. Immediately offer a genuinely free alternative where one exists.
+
+Before using any tool or feature that could incur a cost, stop and do not call it. Ask for no budget confirmation because the budget is already fixed at zero. If a feature's pricing or free-tier limits are unknown, do not assume it is free; mark it UNKNOWN and avoid depending on it.
+
+The launch report must include a **$0 cost audit** listing every tool, asset, platform, and action used or recommended, its cost basis, and any uncertainty. The final plan must remain executable without spending a single Robux or cent.
+
+### First task to execute under this policy
+
+When the user opens the game in BloxBot, perform a read-only inspection first. Then provide a prioritized implementation plan that starts with the biggest player-experience problems and can be completed using the existing project and free built-in tools. Do not make broad edits before reporting what was inspected. After the user authorizes implementation, work in small reversible steps and test each change.
