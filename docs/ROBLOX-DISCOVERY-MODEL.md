@@ -49,3 +49,44 @@ Creator Hub → Analytics → Acquisition → Home Recommendations. Inspect impr
 - https://devforum.roblox.com/t/recommended-for-you-algorithm-improvements-that-better-value-long-term-retention/4684575
 - https://devforum.roblox.com/t/how-we-are-improving-home-this-year/4502571
 - https://devforum.roblox.com/t/boost-your-discovery-with-the-improved-recommended-for-you-algorithm-and-analytics-for-creators/3587441
+
+## FAQ clarifications verified 2026-12-12
+The current Discovery FAQ adds important operating details that should change how the agent diagnoses a game:
+
+- PTR and first-play bounce refer to the first session of users organically acquired from Home RFY. They are not general all-source first-session metrics.
+- D2–7 and D8–28 track later behavior of the cohort originally acquired through RFY.
+- A user's first acquisition source matters: users first acquired through ads remain excluded from RFY ranking signals on later returns, even if they subsequently return through Home.
+- Sponsored Ads and RFY ranking are separate systems. Do not claim ads directly improve or harm RFY rank.
+- Signals are averages per user, not total volume. A small game is not automatically disadvantaged just because it has fewer total players.
+- Early signals can be used before 28 days of data have accumulated. Do not tell new games to wait 28 days before any recommendation is possible.
+- Roblox says signal groups are considered individually and collectively. Do not reduce them to one magic metric.
+- Roblox says a game can receive recommendation impressions when strong in retention or monetization alone; stronger performance across both may support broader distribution.
+- A temporary PTR decline during an expansion in impressions can occur as the system explores a broader audience. Check cohort mix and downstream behavior before reacting.
+
+Source: https://create.roblox.com/docs/discovery-faq
+
+## Practical diagnosis rules
+1. Keep two datasets separate: (a) all-source business/game health and (b) RFY-origin cohort signals. Never merge them into a single "algorithm score".
+2. For each RFY cohort, annotate first-acquisition source, first-play date, device, geography if available and relevant, experience version, and campaign/update exposure.
+3. If PTR falls while impressions expand, test whether the new audience mix explains it. Compare bounce and retention by cohort; do not immediately revert a successful update.
+4. If PTR is healthy but first-play bounce worsens, investigate expectation mismatch and first-session friction before adding more content.
+5. If D1 is healthy but D2–7 weak, inspect whether players have a meaningful reason to return after the first session.
+6. If D2–7 is healthy but D8–28 weak, inspect depth, mastery, social continuity and content exhaustion; do not simply add daily chores.
+7. Use benchmarks only as contextual comparison. Roblox explicitly says benchmark games/metrics do not directly affect RFY ranking.
+8. Check the Creator Dashboard for reduced-exposure / quality notices. Fix metadata/content mismatches, repetitive or non-unique presentation, giveaway-led claims, and missing custom thumbnails before assuming a ranking problem.
+
+## Metadata and semantic matching
+Roblox's published recommendation research describes using language models to infer structured game attributes (including genre and gameplay objectives) from sparse game text and player interaction data. This does not mean creators can control Roblox's internal model. It does support a creator-side practice:
+- Write a plain-language one-sentence game promise.
+- List the real genre, player fantasy, core verbs, objectives, setting, audience skill level and multiplayer mode.
+- Check that title, description, icon, thumbnails, video, tags/metadata and actual first-session gameplay agree.
+- Use distinctive, truthful wording rather than keyword stuffing or unrelated trending terms.
+- For each visual, ask: "What does this tell the player they will actually do?" Reject images that imply mechanics, characters, rewards or worlds that do not exist.
+- Avoid duplicating competitors' titles, thumbnails, icons, descriptions or place-file structures.
+
+Roblox discovery best practices: https://create.roblox.com/docs/discovery
+Roblox recommendation research: https://about.roblox.com/publications/solving-content-gap-roblox-game-recommendations-llm-based-profile-generation-reranking
+
+## Thumbnail testing caveats
+Roblox's thumbnail documentation describes thumbnail personalization as randomized exposure across active thumbnails and reports an average qualified play-through-rate lift in its own testing. That result is not a guaranteed outcome for any individual game and uses QPTR terminology in the context of that feature's published page. Do not conflate the thumbnail feature's metric terminology with the current RFY signal list. Use the current Creator Dashboard definitions for any actual experiment.
+Source: https://create.roblox.com/docs/production/publishing/thumbnails
