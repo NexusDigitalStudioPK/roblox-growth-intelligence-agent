@@ -1,0 +1,41 @@
+# Roblox Growth Intelligence Agent
+
+A research-driven Agent Skill for analyzing Roblox discovery, player behavior, retention, monetization, and growth. This is an operating procedure, not an algorithm hack.
+
+## What it does
+- Research current Roblox Creator Hub docs and staff announcements.
+- Separate facts, research, observations, hypotheses and unknowns.
+- Audit game pages, competitors, packaging, onboarding and progression.
+- Diagnose Creator Analytics by acquisition source and cohort.
+- Prioritize fixes and create measurable experiments.
+- Evaluate results and update the backlog.
+
+## Install
+Copy this repository into your agent's skills directory, keeping SKILL.md at the skill root. Example Claude Code path: .claude/skills/roblox-growth-intelligence-agent/ . Use the skills directory configured by your Codex or other SKILL.md-compatible agent.
+
+## Invoke
+- Audit this experience: [URL].
+- Analyze these Creator Analytics screenshots.
+- Research competitors and identify a differentiated game concept.
+- Diagnose first-play bounce and D1 retention.
+- Create a 30-day experiment backlog.
+
+## Files
+- SKILL.md: mandatory operating instructions
+- docs/ROBLOX-DISCOVERY-MODEL.md: dated platform model
+- docs/RESEARCH-BASIS.md: paper bibliography and synthesis
+- docs/SOURCE-QUALITY.md: evidence hierarchy
+- workflows/: audit, analytics and experiments
+- templates/: audit and experiment templates
+
+## Limits
+Roblox's private ranking implementation is not public. Public game pages do not expose private analytics. Academic studies from mobile games, MMOs and other platforms are hypotheses, not Roblox-specific causal proof. Verify official docs on every task.
+
+## Key sources
+- https://create.roblox.com/docs/discovery
+- https://create.roblox.com/docs/discovery-faq
+- https://create.roblox.com/docs/production/analytics
+- https://create.roblox.com/docs/production/analytics/acquisition
+- https://about.roblox.com/publications/solving-content-gap-roblox-game-recommendations-llm-based-profile-generation-reranking
+
+MIT License.
