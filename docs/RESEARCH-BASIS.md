@@ -70,3 +70,36 @@ Verify dates, author and context. Treat developer experiences as anecdotes, neve
 
 ## Practical synthesis
 Official docs define current platform signals. Roblox research informs content understanding. Academic studies inform hypotheses about churn, progression, tutorials, social connections and temporal engagement. The target game's own analytics and playtests decide which hypothesis is worth acting on. Research → inspect → diagnose → test → measure → learn.
+
+## Additional research added in the December 2026 review
+
+### Wang et al. — Deciphering Explicit and Implicit Features for Reliable, Interpretable, and Actionable User Churn Prediction in Online Video Games (IEEE Transactions on Visualization and Computer Graphics, 2025)
+https://doi.org/10.1109/TVCG.2024.3487974
+PubMed record: https://pubmed.ncbi.nlm.nih.gov/39471127/
+The paper studies explicit and implicit behavioral/social features for churn prediction in online video games. Practical use: when authorized game telemetry supports it, inspect social interaction patterns alongside individual activity and prefer interpretable signals that lead to a concrete product intervention. Transfer limit: do not assume its feature set or predictive performance transfers to Roblox or a specific genre; the agent must check the paper's full methods before making detailed claims.
+
+### "Do they like your game? Early-stage churn prediction using a two-phase neural network system" (Engineering Applications of Artificial Intelligence, 2025, 144, 110102)
+https://doi.org/10.1016/j.engappai.2025.110102
+The study uses a large mobile free-to-play dataset and first-session/tutorial features to predict early churn, then reports a real-world split test for a retention intervention. Practical use: collect first-session milestone completion and behavioral events, and investigate friction before a player leaves. Transfer limit: the study concerns mobile games, not Roblox RFY. Its reported effect is study-specific and must never be promised for a Roblox experience.
+
+### Petersen, Thomsen, Mirza-Babaei & Drachen — Evaluating the Onboarding Phase of Free-to-Play Mobile Games: A Mixed-Method Approach
+https://vbn.aau.dk/en/publications/evaluating-the-onboarding-phase-of-free-toplay-mobile-games-a-mix/
+Peer-reviewed conference proceeding record. It supports mixed-method onboarding evaluation: combine observed play, engagement traces and player feedback rather than relying only on a dashboard metric. Transfer limit: mobile F2P context; use as a method template, not an expected Roblox outcome.
+
+## Research-to-action translation matrix
+| Evidence area | What the agent should inspect | Candidate intervention | Roblox validation |
+|---|---|---|---|
+| Roblox semantic game understanding | Whether title/description/media communicate actual genre, verbs and objectives | Rewrite metadata to be precise; replace misleading imagery | Check quality notices, RFY PTR, first-play bounce and player expectation feedback |
+| First-time experience | Step-by-step funnel, time to first meaningful action, tutorial abandonment, novice confusion | Short contextual guidance, teach-by-doing, optional detail, faster first payoff | Instrument funnel events; run a controlled tutorial variant; inspect bounce and D1 |
+| Early churn prediction | First-session milestones, device/performance, acquisition source, failure points | Fix the highest-friction step; do not build a churn-prediction ML model before reliable telemetry | Compare equivalent source/device cohorts; check first-session bounce and D1 |
+| Engagement diversity | Variety of meaningful actions and progression paths over time | Add meaningful choice or alternate playstyles only where the core fantasy supports it | Check repeat-play behavior, play days and qualitative player feedback |
+| Social dynamics | Intentional co-play, party friction, repeat co-play and whether solo play remains satisfying | Improve optional party joining, co-op goals or shared progression | Check intentional co-play days and solo retention guardrails |
+| Long-horizon retention | D1, D2–7, D8–28 cohort progression and content exhaustion | Add mastery, deeper goals, endgame or meaningful updates | Evaluate matching RFY cohorts over the relevant time windows |
+
+## How to use these studies responsibly
+- Do not combine study effect sizes into a synthetic "expected lift".
+- Do not train a churn model from tiny or biased samples. Start with transparent funnel rates and descriptive cohorts.
+- Do not label a player "at risk" to pressure them with notifications or purchases. Use aggregate friction patterns to improve the experience.
+- Do not equate session length with enjoyment. Check whether players are progressing, choosing to continue and returning voluntarily.
+- For every paper, distinguish prediction from causation. A predictive feature is not automatically a product lever.
+- If the full paper is paywalled or only an abstract/metadata record is accessible, say so and do not invent methods or findings.
