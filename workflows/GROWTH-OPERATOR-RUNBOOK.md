@@ -38,6 +38,19 @@ Record elapsed time, confusion, failed interactions, device/control friction and
 ## 6. Audit the core loop and progression
 Map action → choice/challenge → feedback → reward/progress → next goal. Test whether each repetition adds mastery, variation, social value or a new decision. Locate grind walls, dead ends, confusing currencies, progression cliffs, content exhaustion and paywalls before the fun. Review short, medium and long-term goals separately.
 
+## 6A. Design the progression architecture before tuning it
+
+Follow docs/PROGRESSION-LOOP-PLAYBOOK.md. Map existing systems first, then define:
+- First-minute payoff and first completed core loop.
+- Moment-to-moment loop and the meaningful decision/skill it rewards.
+- Session arc and natural stopping point.
+- Short-, medium-, and long-term goal ladder.
+- Selected meta-progression, mastery, collection, quest, social, seasonal, or prestige loops, with reasons they fit the genre.
+- Reward table, currency sources/sinks, upgrade effects, pacing assumptions, and unknown values.
+- Server-authoritative save/data plan, exploit protection, analytics events, acceptance tests, and rollback.
+
+Do not implement every possible loop. Choose the smallest coherent stack that adds variety and meaningful choices. Never add grind, punitive attendance systems, pay-to-win, or stat inflation just to stretch playtime. Keep enough real gameplay available to new players. When implementation is explicitly requested, implement the chosen loops in stages using the existing architecture and preserve all player data.
+
 ## 7. Audit social and monetization systems
 Social: Is co-play genuinely useful? Can solo players still enjoy the game? Is party joining understandable? Are interactions safe and optional?
 Monetization: Is price/value clear? Is the offer optional, fair and age-appropriate? Does a non-paying player still receive a complete, satisfying experience? Reject manipulative urgency, fake scarcity, misleading Robux claims and pay-to-win pressure.
