@@ -27,6 +27,9 @@ Copy this repository into your agent's skills directory, keeping SKILL.md at the
 - docs/SOURCE-QUALITY.md: evidence hierarchy
 - workflows/: audit, analytics and experiments
 - templates/: audit and experiment templates
+- tools/game_intelligence/: read-only public experience snapshot CLI
+- docs/GAME-INTELLIGENCE-MODULE.md: collector contract, limitations and agent procedure
+- tests/: parser tests
 
 ## Limits
 Roblox's private ranking implementation is not public. Public game pages do not expose private analytics. Academic studies from mobile games, MMOs and other platforms are hypotheses, not Roblox-specific causal proof. Verify official docs on every task.
