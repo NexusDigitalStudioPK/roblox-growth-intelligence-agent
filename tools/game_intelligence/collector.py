@@ -14,8 +14,8 @@ from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
 _USER_AGENT = "RobloxGrowthIntelligenceAgent/1.0 (public metadata research; low-volume)"
-_PLACE_PATH = re.compile(r"/games/(\\d+)(?:/|$)")
-_DIGITS = re.compile(r"^\\d+$")
+_PLACE_PATH = re.compile(r"/games/([0-9]+)(?:/|$)")
+_DIGITS = re.compile(r"^[0-9]+$")
 
 
 def parse_place_id(value: str) -> int:
