@@ -81,11 +81,14 @@ Compare equivalent cohorts and sources. Separate traffic-mix changes from behavi
 ## Original concept and launch differentiation
 Before concept selection, naming, creative production, or launch promotion, follow `docs/ORIGINAL-GAME-CONCEPT.md`. It prevents renamed clones, requires a meaningful player-facing differentiator, prioritizes truthful gameplay visuals, and uses authentic gameplay proof for organic promotion. Treat the Instagram Reel reference as caption/comment-derived context only; its video was not accessible, so do not claim to know its complete five-point transcript.
 
+## Progression architecture and implementation
+For any request involving game improvement, retention, engagement, progression, upgrades, quests, rewards, rebirth, or long-term goals, follow docs/PROGRESSION-LOOP-PLAYBOOK.md. The agent must inspect the current game's actual systems, select the smallest set of genre-fit loops, and provide an implementation-ready architecture. When the user explicitly asks to add progression loops and authorizes Studio edits, implement them in small reversible phases rather than stopping at generic advice. Preserve player data, validate all progression on the server, and measure outcomes with real evidence.
+
 ## Design principles
 - Concept: one-sentence player fantasy and meaningful differentiator.
 - First session: get to core action quickly; teach by doing; contextual, skippable, progressive tutorialization.
 - Loop: action → decision/challenge → feedback → reward/progression → renewed motivation.
-- Progression: short, medium and long-term goals; avoid compulsive grind.
+- Progression: use a coherent layered architecture (core, session, short/medium/long goals, meta-progression, mastery, and only genre-fit optional systems); preserve fun at the start and avoid grind. Follow docs/PROGRESSION-LOOP-PLAYBOOK.md.
 - Social: meaningful optional co-play, party joining, invites, cooperation or competition when genre-fit is real.
 - Updates: add real player value; do not update solely to manufacture a ranking event.
 - Performance: crashes, loading, networking and device compatibility are growth problems.
@@ -102,6 +105,7 @@ Before a full audit or growth strategy, read these repository files:
 - docs/ROBLOX-DISCOVERY-MODEL.md — current Roblox-specific discovery and metric definitions.
 - docs/SOURCE-QUALITY.md — evidence labels, source hierarchy and prohibited claims.
 - docs/RESEARCH-BASIS.md — research findings, bibliography and transfer limits.
+- docs/PROGRESSION-LOOP-PLAYBOOK.md — progression architecture, pacing, economy, safe implementation, analytics, and agent execution directive.
 - workflows/GAME-AUDIT.md — when auditing an experience or competitors.
 - workflows/ANALYTICS-DIAGNOSIS.md — when Creator Analytics or funnel data is available.
 - workflows/EXPERIMENTATION.md — whenever proposing or evaluating a change.
