@@ -30,7 +30,7 @@ def main(argv: list[str] | None = None) -> int:
     except json.JSONDecodeError as exc:
         print(f"Error: invalid JSON at line {exc.lineno}, column {exc.colno}: {exc.msg}", file=sys.stderr)
         return 2
-    except (OSError, ConfigError) as exc:
+    except (OSError, UnicodeError, ConfigError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 2
 
@@ -38,6 +38,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.output:
         target = Path(args.output)
         try:
+            if target.resolve() == source.resolve():
+                print("Error: output path must not overwrite the input configuration.", file=sys.stderr)
+                return 2
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(rendered + "\n", encoding="utf-8")
         except OSError as exc:
