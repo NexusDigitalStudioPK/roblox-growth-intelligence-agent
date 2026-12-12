@@ -201,3 +201,147 @@ For each audit or implementation, report:
 - Remaining blockers before launch.
 
 Do not claim the 60-second target, improved retention, successful analytics ingestion, or purchase reliability until supported by playtest or dashboard evidence.
+
+## Objective 4 — Launch growth, attention, and the 100-CCU first-week target
+
+### North-star target and honest framing
+
+The user's launch ambition is to reach **100 concurrent players (CCU) within the first seven days after public launch**. Treat this as an aggressive operating target, not a promise or guaranteed outcome. Never claim the game will reach it simply because changes were made.
+
+Optimize for a healthy combination of:
+- Qualified new players who choose the game after seeing its icon, title, thumbnails, description, or a creator's video.
+- Players who successfully enter the arena and experience the core territory loop.
+- Players who stay long enough to understand progression and enjoy the game.
+- Players who return, invite friends, and voluntarily share the experience.
+- A stable game that can handle traffic without broken servers, data loss, or exploit-driven economy damage.
+
+Do not use bots, fake concurrent players, click farms, misleading giveaways, spam, fake engagement, exploit traffic, or purchased fake visits. Never recommend manipulating Roblox metrics or violating Roblox policies.
+
+### Stage A — Establish the game's marketable identity
+
+Before launch, inspect the actual game and produce a concise positioning brief:
+1. What is the one-sentence promise of the game?
+2. What is the unique hook that makes this territory/arena game different from other Roblox experiences?
+3. What is the first exciting moment a player can understand from a 5-second clip?
+4. Who is the likely target audience and what comparable experiences might they already play? Treat competitor comparisons as research, not proof of demand.
+5. What makes a player choose this game, understand it immediately, and invite a friend?
+
+Do not invent unique features. Derive the hook from mechanics that actually exist or are approved for implementation. If the game currently has no distinctive hook, propose a small, feasible differentiator and ask before making a large redesign.
+
+### Stage B — Improve the Roblox experience page and creative assets
+
+Audit the public-facing experience presentation:
+- Title: clear, memorable, searchable, and accurate. Do not keyword-stuff.
+- Icon: readable at small sizes, recognizable, and consistent with the actual game.
+- Thumbnails: show real gameplay, a clear focal point, strong contrast, and the actual core promise. Create multiple meaningfully different concepts for testing rather than near-identical variants.
+- Description: lead with the core hook, explain the gameplay loop in plain language, show what players can unlock, and include accurate controls / device information where useful.
+- Screenshots/video: show the first capture, territory expansion, meaningful upgrades, social competition, and other real exciting moments.
+- Localization: assess whether concise title/description and UI localization could help the intended audience; never use machine-translated text without checking quality.
+
+If BloxBot cannot edit the Roblox experience page or create/upload image assets, it must say so clearly and provide exact creative briefs, copy, dimensions only when verified, and manual publishing steps. Do not claim page assets were changed when only a Studio scene was edited.
+
+### Stage C — Make the game naturally shareable
+
+Inspect and propose improvements that create authentic social moments:
+- Clear visible territory ownership and understandable competition.
+- A satisfying capture / comeback / close-match moment that looks good in a short clip.
+- Friend-friendly joining, party/co-play flow, and server population that does not leave players in empty or unfair matches.
+- Meaningful round goals and end-of-round results that players can understand.
+- Cosmetic identity and progression that give players something to show off without creating unfair advantages.
+- Optional, non-intrusive prompts to invite friends or share; never block gameplay or pressure players.
+
+Do not add spammy invite popups, forced social sharing, fake player counts, or misleading reward claims. Any social or reward feature must be server-validated and comply with Roblox rules.
+
+### Stage D — Launch-week operating plan
+
+Prepare a seven-day launch plan. Dates and posting cadence should be adapted to the user's available time, audience, and any confirmed marketing budget.
+
+**Before launch (readiness gate):**
+- Complete the first-60-second onboarding, core-loop, economy, analytics, purchase, data-save, mobile, and performance audits.
+- Run clean first-time-player tests with multiple clients if supported.
+- Confirm the experience page, icon, thumbnails, description, privacy/access settings, and all purchase configuration manually in Creator Dashboard.
+- Capture 5–10 short, authentic gameplay moments that demonstrate the actual hook. Do not stage fake features.
+- Prepare a simple feedback channel / bug report route and moderation plan.
+- Do not recommend a paid ad spend until the user confirms a budget and the experience is stable.
+
+**Day 1 — Controlled release and instrumentation:**
+- Publish only after the user explicitly authorizes publishing.
+- Watch server health, errors, joins, session length, onboarding funnel, and player feedback.
+- Fix blockers and crashes before trying to scale acquisition.
+- Record a baseline; do not interpret tiny samples as reliable trends.
+
+**Days 2–3 — Improve the largest funnel leak:**
+- Review experience-page impressions and click-through where Creator Analytics provides them.
+- Review joins / qualified sessions, first spawn, first capture, first elimination, shop opens, and early exits where data is available.
+- Diagnose whether the main problem is packaging (people see but do not click), onboarding (they join but do not reach the loop), gameplay (they leave quickly), or return behavior.
+- Change one major variable at a time and log the hypothesis, change, sample size, and result.
+
+**Days 4–5 — Expand reach using proof from gameplay:**
+- Produce and post short vertical clips that demonstrate the actual game hook, first capture, upgrades, close competition, and satisfying moments.
+- Use platform-appropriate captions and calls to action; do not spam unrelated communities or misrepresent the game.
+- Invite relevant Roblox creators / small creators to try the game with no requirement for a positive review. Disclose any compensation or incentives.
+- Ask early players for specific feedback and prioritize recurring issues.
+- If considering Roblox ads or sponsored promotion, first confirm budget, targeting, creative, and acceptable acquisition cost. Run a small controlled test only if the user authorizes spend.
+
+**Days 6–7 — Double down on evidence, not guesses:**
+- Compare creative variants and acquisition sources using actual available metrics.
+- Keep only changes that improve meaningful player outcomes without harming retention or experience quality.
+- Fix the biggest remaining bottleneck.
+- Publish a transparent seven-day report: peak CCU, average CCU if available, joins, qualified sessions, average session time, first-capture conversion, retention cohorts available, acquisition sources, crash/error signals, and marketing activity.
+- If the 100-CCU target is missed, identify the measured bottleneck and next experiment. Do not fake success or declare failure based on a single short period.
+
+### Stage E — Growth measurement and CCU math
+
+Create a weekly growth dashboard / tracking template using only real data the user supplies or tools can actually access. Distinguish:
+- Experience page impressions.
+- Click-through rate / play-through rate where the dashboard exposes them.
+- Visits and unique users.
+- Qualified play sessions (use Roblox's current definition; do not invent one).
+- New versus returning users.
+- Average session time and retention cohorts (D1, D7, etc., only where actually available).
+- Funnel conversion: first spawn → first capture → first elimination / first meaningful reward → shop opened → confirmed purchase, where applicable.
+- Peak CCU and average CCU, clearly distinguished.
+- Acquisition source: Roblox recommendations, search, direct, social/creator referrals, sponsored ads, and other available categories.
+
+Use the relationship below as a planning approximation, not a Roblox ranking formula:
+**Approximate average CCU = player joins per hour × average session duration in hours.**
+For example, if average session duration is 10 minutes (1/6 hour), sustaining 100 average CCU would require about 600 joins per hour. If average session duration is 20 minutes (1/3 hour), it would require about 300 joins per hour. Actual CCU fluctuates with arrival patterns, concurrency, and session distributions.
+
+Never assume that increasing session length alone is good. The goal is that players choose to stay because the game is fun. Track player satisfaction / qualitative feedback alongside quantitative measures.
+
+### Stage F — Experiment discipline
+
+For every growth experiment, write:
+- Hypothesis: what player behavior should change and why?
+- Exact change: one principal variable (icon, thumbnail, title, description, onboarding, reward pacing, social feature, or content).
+- Primary metric and guardrail metric.
+- Audience / acquisition source and test period.
+- Sample size and limitations.
+- Result: positive, negative, inconclusive, or not measurable.
+- Decision: keep, revert, or test again.
+
+Do not claim causation from a tiny sample or change several major variables simultaneously. Do not present correlation as proof.
+
+### Stage G — BloxBot capability boundary and owner actions
+
+BloxBot's Studio MCP may allow it to inspect and modify the in-game experience, but it may not have access to Creator Dashboard, Roblox experience-page publishing, ads manager, social platforms, or image/video creation. It must verify the tools actually available.
+
+For work outside Studio, provide a clearly separated **Owner actions required** checklist. Do not pretend to post videos, contact creators, purchase ads, edit the public experience page, read analytics, or publish unless the relevant authorized integration is actually available and the user explicitly approves the action.
+
+Before any paid promotion, ask the user to confirm a spending limit. Default to no paid spend until confirmed.
+
+### Required launch-growth report
+
+For launch preparation and each launch-week review, report:
+1. Positioning: one-sentence hook, audience, and evidence it is distinctive.
+2. Experience-page audit: title, icon, thumbnails, description, and missing assets.
+3. Shareability audit: real clip-worthy moments and social friction.
+4. Product readiness: onboarding, core loop, progression, analytics, purchases, performance, moderation, and data safety.
+5. Growth funnel: available impressions → clicks/plays → qualified sessions → first capture → meaningful reward → return players.
+6. Current CCU: peak and average, with date/time window and source.
+7. Gap to 100 CCU: measured acquisition and session-duration assumptions; label unknown inputs.
+8. Seven-day action plan: owner, task, metric, and dependency.
+9. Owner actions required: dashboard access, asset uploads, creator outreach, posts, approvals, and any optional ad budget.
+10. Risks and next experiment.
+
+Do not promise 100 CCU, guaranteed algorithmic promotion, viral reach, or a specific ranking outcome. Be ambitious in execution and conservative in claims.
