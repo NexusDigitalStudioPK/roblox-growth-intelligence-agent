@@ -146,26 +146,48 @@ Use a first-session timeline as a design target, not a guaranteed outcome:
 
 Measure the funnel with actual events and timestamps. Inspect the current UI and scripts before editing. Keep tutorial guidance contextual and dismissible once understood. Test desktop and touch layouts if the available Studio tools support them.
 
-### Objective 2 — Retention and progression pacing
+### Objective 2 — Design and implement the best-fit progression loops
 
-Audit the full economy before changing prices or rewards:
-- Upgrade costs, upgrade effects, scaling curves, and whether each purchase has a noticeable benefit.
-- Rebirth thresholds, reset behavior, retained benefits, confirmation UI, and whether rebirth feels like a meaningful milestone rather than a punishment.
-- Daily login rewards and spin rewards: clarity, fairness, reward odds where applicable, cooldown/time-zone handling, duplicate claims, and server-side claim validation.
-- Session goals: short achievable goals, visible progress, meaningful rewards, and a clear next objective.
-- Skin unlocks: requirements, ownership state, equip behavior, and whether players can understand what they are working toward.
+**Mandatory reference:** Follow docs/PROGRESSION-LOOP-PLAYBOOK.md before designing or changing progression. This is an implementation objective, not merely an audit checklist. When the owner explicitly asks for progression improvements, inspect the current Studio game, choose the strongest loops for its actual genre, and implement them in small reversible phases once authorized. Do not dump generic daily quests, currencies, rebirths, or random unlocks into every game.
 
-Build an economy map from observed scripts/configuration before recommending numbers. Record current costs, rewards, multipliers, thresholds, and reset rules. Look for runaway inflation, dead-end progression, trivial upgrades, impossible grinds, reward exploits, and pay-to-win pressure.
+#### First inspect the existing game
+Map the actual core loop, progression systems, rewards, economy sources/sinks, upgrades, cosmetics, quests, badges, rebirth, inventory, save architecture, remotes, UI, and analytics. Identify existing systems to extend; do not duplicate them. Inspect the real player experience and existing values before proposing numbers. Mark missing evidence UNKNOWN.
 
-Balancing rules:
-- Do not invent player earnings, average session length, or retention data.
-- Do not arbitrarily change all prices at once. Prefer one controlled adjustment at a time.
-- Model expected time-to-afford from verified reward rates and actual game rules. If rates are unknown, mark the estimate UNKNOWN.
-- Preserve earned player data and backward compatibility. Never reset live player data during a balance change.
-- Daily rewards and spins must be validated on the server; clients must not decide claim eligibility, reward amount, spin result, currency balance, or ownership.
-- Use server-side timestamps / authoritative cooldown checks. Protect against repeated RemoteEvent firing, rejoin abuse, and simultaneous claims.
-- Make odds and reward rules transparent wherever randomized rewards are used. Never misrepresent odds or promise a reward that is not guaranteed.
-- Make rebirth confirmation explicit and explain what resets and what is retained.
+#### Required progression architecture
+Design a connected player journey with the fewest systems that deliver a complete experience:
+1. **First-minute payoff:** understand the objective, reach the core action, complete or make meaningful progress on the first loop, receive truthful feedback/reward, and see the next goal. For this territory/arena game, evaluate JOIN ARENA → first territory capture → clear reward → first upgrade/skin goal against the existing code and economy.
+2. **Core loop:** player action → meaningful decision/challenge → readable feedback → earned reward/progress → new choice/variation → repeat. Every repetition must offer skill, strategy, novelty, collection, mastery, or social value—not only a rising number.
+3. **Session arc:** a clear entry goal, achievable optional milestones, a satisfying round/session payoff, and a natural stopping point that does not punish leaving.
+4. **Goal ladder:** session-sized short-term goals, multi-session medium-term goals, and meaningful long-term aspirations. Show players what to do next and offer alternate goals if one path is blocked.
+5. **Persistent meta-progression:** choose genre-fit unlocks, builds/sidegrades, areas/modes, collections, quest chains, mastery, badges/titles, or optional prestige. Prefer meaningful horizontal choices over endless stat inflation.
+6. **Optional supporting loops:** social/co-op/rivalry, rotating challenges, weekly quests, seasonal content, or prestige only where they fit the player fantasy and can be maintained. No punitive streak loss, forced invites, fake scarcity, or excessive FOMO.
+
+Choose the right progression pattern for the real game, not a template. Arena/territory games may use skill ranks, tactical sidegrades, territory/map challenges, cosmetic mastery, and fair team goals; do not introduce these if they conflict with existing architecture or the game's actual hook.
+
+#### Economy, upgrades, and pacing
+- Build a complete economy map from scripts/config: every currency source/sink, cost, grant, multiplier, reward, upgrade effect, cap, reset, refund and purchase path.
+- For each reward define its validated source, purpose, value, cadence, unlock/sink and duplicate-claim protection.
+- Every upgrade must have an understandable, noticeable effect and a real choice. Avoid dozens of meaningless tiny upgrades or one dominant build.
+- Derive time-to-earn and level pacing only from measured/verified reward rates. Never invent session length, average income, player level distribution, or ideal price.
+- Model early/mid/late cost curves and inflation before tuning. Prefer configuration values, test one major pacing change at a time, and retain rollback values.
+- Do not gate the core fun behind long grind, Robux, or purchases. Non-paying players must retain a satisfying and competitive experience.
+
+#### Security and persistence
+- Progress, XP, currencies, quests, purchases, rebirth and unlocks must be server-authoritative.
+- Treat client requests as untrusted. Validate requirements, distance/state, ownership, cooldowns, amounts and rate limits.
+- Make grant and purchase operations idempotent; duplicate RemoteEvents, reconnects and retries must not duplicate rewards.
+- Reuse the current save/profile architecture. Version schema changes and write a backward-compatible migration plan. Never reset player data or add a parallel save framework.
+- Test save/load, rejoin, simultaneous claims, leaving mid-action, DataStore failures, exploit attempts, and server shutdown behavior where tools support it.
+
+#### Measurement and rollout
+Track progression milestones and drop-offs using verified Roblox analytics APIs and Journey Events where available. Verify exact method signatures. Log authoritative milestones after server validation, not every frame. Include first core action, first completed loop, first reward, first upgrade, milestone unlock, quest completion, area unlock, mastery and prestige only when those systems exist. Separate gameplay progression funnels from purchase funnels.
+Baseline player distribution by progression stage, time/actions to milestones, quest completion/abandonment, economy sources/sinks, and alternate paths. Test one main variable at a time with a player-experience guardrail. More playtime or Robux spend alone does not prove better progression.
+
+#### Required output before building
+Provide the existing-system map, core loop, first-session flow, short/mid/long goal ladder, selected loops and why they fit, reward/milestone table, economy sources/sinks, persistence/security notes, analytics plan, implementation phases, acceptance tests, and rollback plan. Then implement in small phases when authorized; do not stop at recommendations after an explicit implementation request.
+
+#### Required progression delivery report
+List exact scripts/instances inspected and changed; existing vs new systems; loop map; costs/rewards and evidence; schema impact; server-authority protections; analytics trigger and status; test cases; bugs/blockers; and what remains unverified. Never claim retention, CCU or revenue improved until real cohorts demonstrate it.
 
 ### Objective 3 — Analytics and launch readiness
 
