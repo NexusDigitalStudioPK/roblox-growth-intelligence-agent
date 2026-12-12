@@ -36,8 +36,22 @@ Copy this repository into your agent's skills directory, keeping SKILL.md at the
 - workflows/: audit, analytics and experiments
 - templates/: audit and experiment templates
 - tools/game_intelligence/: read-only public experience snapshot CLI
+- tools/progression_intelligence/: zero-dependency progression-economy pacing simulator (assumptions only, not player analytics)
+- templates/progression-economy.example.json: clearly labelled synthetic input example
 - docs/GAME-INTELLIGENCE-MODULE.md: collector contract, limitations and agent procedure
 - tests/: parser tests
+
+## Progression economy simulator
+
+Use only after inspecting the game's actual reward rates, recurring currency sinks, session durations, and milestone costs. The example template contains synthetic placeholders and is not a balance recommendation.
+
+    python -m tools.progression_intelligence.cli templates/progression-economy.example.json --output reports/progression-simulation.json
+
+Run the tests with:
+
+    python -m unittest discover -s tests -v
+
+The simulator is a planning aid that calculates time-to-afford estimates from supplied assumptions. It does not predict retention, fun, player behavior, monetization, or discovery.
 
 ## Limits
 Roblox's private ranking implementation is not public. Public game pages do not expose private analytics. Academic studies from mobile games, MMOs and other platforms are hypotheses, not Roblox-specific causal proof. Verify official docs on every task.
