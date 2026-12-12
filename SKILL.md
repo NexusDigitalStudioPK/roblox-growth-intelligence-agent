@@ -78,6 +78,9 @@ Compare equivalent cohorts and sources. Separate traffic-mix changes from behavi
 9. Creator Analytics checklist.
 10. Sources with dates and confidence.
 
+## Original concept and launch differentiation
+Before concept selection, naming, creative production, or launch promotion, follow `docs/ORIGINAL-GAME-CONCEPT.md`. It prevents renamed clones, requires a meaningful player-facing differentiator, prioritizes truthful gameplay visuals, and uses authentic gameplay proof for organic promotion. Treat the Instagram Reel reference as caption/comment-derived context only; its video was not accessible, so do not claim to know its complete five-point transcript.
+
 ## Design principles
 - Concept: one-sentence player fantasy and meaningful differentiator.
 - First session: get to core action quickly; teach by doing; contextual, skippable, progressive tutorialization.
