@@ -8,6 +8,7 @@ dependencies = []
 
 [project.scripts]
 roblox-game-intel = "tools.game_intelligence.cli:main"
+roblox-progression-sim = "tools.progression_intelligence.cli:main"
 
 [tool.setuptools]
-packages = ["tools", "tools.game_intelligence"]
+packages = ["tools", "tools.game_intelligence", "tools.progression_intelligence"]
