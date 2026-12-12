@@ -35,6 +35,7 @@ def validate_config(config: Any) -> dict[str, Any]:
     for field in ("game_name", "currency_name"):
         if not isinstance(config.get(field), str) or not config[field].strip():
             raise ConfigError(f"{field} must be a non-empty string.")
+    starting_balance = _number(config.get("starting_balance", 0), "starting_balance")
 
     evidence = config.get("evidence")
     if not isinstance(evidence, dict):
@@ -110,6 +111,7 @@ def validate_config(config: Any) -> dict[str, Any]:
         "schema_version": "1.0",
         "game_name": config["game_name"].strip(),
         "currency_name": config["currency_name"].strip(),
+        "starting_balance": starting_balance,
         "evidence": {"type": evidence["type"], "description": evidence["description"].strip()},
         "scenarios": normalized_scenarios,
         "milestones": normalized_milestones,
@@ -137,6 +139,7 @@ def simulate_progression(config: Any) -> dict[str, Any]:
         weekly_play_hours = session_hours * scenario["sessions_per_week"]
         scenario_report = {
             "name": scenario["name"],
+            "starting_balance": data["starting_balance"],
             "currency_earned_per_hour": earned,
             "recurring_currency_spent_per_hour": recurring_spend,
             "net_currency_per_hour_before_milestone_purchases": net_rate,
@@ -145,7 +148,11 @@ def simulate_progression(config: Any) -> dict[str, Any]:
             "tracks": [],
             "flags": [],
         }
-        if net_rate <= 0 and any(m["cost"] > 0 for m in data["milestones"]):
+        track_totals = {
+            track_name: sum(m["cost"] for m in data["milestones"] if m["track"] == track_name)
+            for track_name in {m["track"] for m in data["milestones"]}
+        }
+        if net_rate <= 0 and any(total > data["starting_balance"] for total in track_totals.values()):
             scenario_report["flags"].append({
                 "code": "NON_POSITIVE_NET_CURRENCY_RATE",
                 "severity": "critical",
@@ -155,24 +162,29 @@ def simulate_progression(config: Any) -> dict[str, Any]:
         for track_name, milestones in tracks.items():
             cumulative_cost = 0.0
             previous_incremental_hours: float | None = None
+            previous_cumulative_hours: float | None = 0.0
             milestone_reports = []
             for milestone in milestones:
                 cost = milestone["cost"]
                 cumulative_cost += cost
-                if net_rate > 0:
-                    incremental_hours = cost / net_rate
-                    cumulative_hours = cumulative_cost / net_rate
-                    incremental_sessions = incremental_hours / session_hours
-                    cumulative_sessions = cumulative_hours / session_hours
-                    cumulative_weeks = cumulative_hours / weekly_play_hours if weekly_play_hours > 0 else None
-                elif cost == 0 and cumulative_cost == 0:
-                    incremental_hours = cumulative_hours = 0.0
-                    incremental_sessions = cumulative_sessions = 0.0
-                    cumulative_weeks = 0.0
+                unfunded_cost = max(0.0, cumulative_cost - data["starting_balance"])
+                if unfunded_cost == 0:
+                    cumulative_hours = 0.0
+                elif net_rate > 0:
+                    cumulative_hours = unfunded_cost / net_rate
                 else:
-                    incremental_hours = cumulative_hours = None
-                    incremental_sessions = cumulative_sessions = None
-                    cumulative_weeks = None
+                    cumulative_hours = None
+                if cumulative_hours is not None and previous_cumulative_hours is not None:
+                    incremental_hours = max(0.0, cumulative_hours - previous_cumulative_hours)
+                else:
+                    incremental_hours = None
+                if cumulative_hours is not None:
+                    previous_cumulative_hours = cumulative_hours
+                else:
+                    previous_cumulative_hours = None
+                incremental_sessions = incremental_hours / session_hours if incremental_hours is not None else None
+                cumulative_sessions = cumulative_hours / session_hours if cumulative_hours is not None else None
+                cumulative_weeks = cumulative_hours / weekly_play_hours if cumulative_hours is not None and weekly_play_hours > 0 else None
 
                 flags = []
                 if (
@@ -200,7 +212,7 @@ def simulate_progression(config: Any) -> dict[str, Any]:
                         })
                 if incremental_hours is not None and incremental_hours > 0:
                     previous_incremental_hours = incremental_hours
-                if incremental_hours is None and cost > 0:
+                if cumulative_hours is None:
                     flags.append({
                         "code": "MILESTONE_UNREACHABLE",
                         "severity": "critical",
@@ -227,6 +239,7 @@ def simulate_progression(config: Any) -> dict[str, Any]:
         "report_type": "roblox_progression_economy_simulation",
         "game_name": data["game_name"],
         "currency_name": data["currency_name"],
+        "starting_balance": data["starting_balance"],
         "evidence": data["evidence"],
         "assumptions_notice": (
             "Calculations use only the supplied assumptions and ordered milestone costs. "
