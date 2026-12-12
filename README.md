@@ -51,7 +51,7 @@ Run the tests with:
 
     python -m unittest discover -s tests -v
 
-The simulator is a planning aid that calculates time-to-afford estimates from supplied assumptions. It does not predict retention, fun, player behavior, monetization, or discovery.
+The simulator is a planning aid that calculates time-to-afford estimates from supplied assumptions. It supports an optional starting balance. It does not predict retention, fun, player behavior, monetization, or discovery.
 
 ## Limits
 Roblox's private ranking implementation is not public. Public game pages do not expose private analytics. Academic studies from mobile games, MMOs and other platforms are hypotheses, not Roblox-specific causal proof. Verify official docs on every task.
