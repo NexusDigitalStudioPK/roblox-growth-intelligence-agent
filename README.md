@@ -6,6 +6,7 @@ A research-driven Agent Skill for analyzing Roblox discovery, player behavior, r
 - Research current Roblox Creator Hub docs and staff announcements.
 - Separate facts, research, observations, hypotheses and unknowns.
 - Audit game pages, competitors, packaging, onboarding and progression.
+- Validate original game concepts, memorable identity, authentic creative assets, and organic launch proof.
 - Diagnose Creator Analytics by acquisition source and cohort.
 - Prioritize fixes and create measurable experiments.
 - Evaluate results and update the backlog.
@@ -27,6 +28,7 @@ Copy this repository into your agent's skills directory, keeping SKILL.md at the
 ## Files
 - SKILL.md: mandatory operating instructions
 - docs/ROBLOX-DISCOVERY-MODEL.md: dated platform model
+- docs/ORIGINAL-GAME-CONCEPT.md: differentiation, identity, authentic creative, and organic launch validation
 - docs/RESEARCH-BASIS.md: paper bibliography and synthesis
 - docs/SOURCE-QUALITY.md: evidence hierarchy
 - workflows/: audit, analytics and experiments
