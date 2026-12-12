@@ -172,6 +172,9 @@ Choose the right progression pattern for the real game, not a template. Arena/te
 - Model early/mid/late cost curves and inflation before tuning. Prefer configuration values, test one major pacing change at a time, and retain rollback values.
 - Do not gate the core fun behind long grind, Robux, or purchases. Non-paying players must retain a satisfying and competitive experience.
 
+#### Progression-economy simulation
+When a real Python terminal is available to the agent, read tools/progression_intelligence/README.md and run the zero-dependency progression simulator using actual costs and measured earnings/session data. Use OBSERVATION only for values measured in the actual game; use HYPOTHESIS for estimates and document their source. The sample JSON is synthetic only and must never be presented as this game's balance. Use simulator flags as prompts for human review, not automatic commands to change prices. If BloxBot has Studio MCP but no terminal, do not claim to have run the simulator; provide a clearly labelled manual pacing table and state the missing inputs.
+
 #### Security and persistence
 - Progress, XP, currencies, quests, purchases, rebirth and unlocks must be server-authoritative.
 - Treat client requests as untrusted. Validate requirements, distance/state, ownership, cooldowns, amounts and rate limits.
@@ -182,6 +185,11 @@ Choose the right progression pattern for the real game, not a template. Arena/te
 #### Measurement and rollout
 Track progression milestones and drop-offs using verified Roblox analytics APIs and Journey Events where available. Verify exact method signatures. Log authoritative milestones after server validation, not every frame. Include first core action, first completed loop, first reward, first upgrade, milestone unlock, quest completion, area unlock, mastery and prestige only when those systems exist. Separate gameplay progression funnels from purchase funnels.
 Baseline player distribution by progression stage, time/actions to milestones, quest completion/abandonment, economy sources/sinks, and alternate paths. Test one main variable at a time with a player-experience guardrail. More playtime or Robux spend alone does not prove better progression.
+
+#### Progression implementation architecture
+Use a single authoritative progression state and the project's existing profile/save system. Prefer this event flow: validated server gameplay outcome → domain event → eligibility/progress evaluation → idempotent reward transaction → mark data dirty/save through existing persistence → update client presentation → emit analytics milestone. Do not let the client choose rewards, currency amounts, XP, quest completion, or unlocks.
+
+Keep progression definitions data-driven where that matches the current project: stable IDs, objective/event type, quantity, prerequisites, reward definition, expiry/reset policy if any, and version. Separate configuration from runtime player state. Build the smallest compatible module boundaries; do not force a rewrite or create new services if the project already has them. Never yield inside a DataStore UpdateAsync transform callback. Respect per-key write ordering, session locks if already used, transient retry policy, and the existing library's contract.
 
 #### Required output before building
 Provide the existing-system map, core loop, first-session flow, short/mid/long goal ladder, selected loops and why they fit, reward/milestone table, economy sources/sinks, persistence/security notes, analytics plan, implementation phases, acceptance tests, and rollback plan. Then implement in small phases when authorized; do not stop at recommendations after an explicit implementation request.
