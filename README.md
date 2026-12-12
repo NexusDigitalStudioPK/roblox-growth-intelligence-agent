@@ -10,6 +10,10 @@ A research-driven Agent Skill for analyzing Roblox discovery, player behavior, r
 - Prioritize fixes and create measurable experiments.
 - Evaluate results and update the backlog.
 
+## BloxBot setup
+
+BloxBot uses a persistent **Instructions** feature and the official Roblox Studio MCP. It does not automatically execute a generic repository `SKILL.md` or the Python collector. For BloxBot, open `BLOXBOT-INSTRUCTIONS.md` and paste its full contents into BloxBot's Instructions setting. The instructions deliberately use only tools available in the active BloxBot session and explain when to stop if a capability is unavailable.
+
 ## Install
 Copy this repository into your agent's skills directory, keeping SKILL.md at the skill root. Example Claude Code path: .claude/skills/roblox-growth-intelligence-agent/ . Use the skills directory configured by your Codex or other SKILL.md-compatible agent.
 
