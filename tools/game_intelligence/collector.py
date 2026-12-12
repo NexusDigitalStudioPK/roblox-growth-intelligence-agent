@@ -105,7 +105,7 @@ def collect_experience(place_id: int, *, raw_input: str | None = None, timeout: 
         "id", "rootPlaceId", "name", "description", "sourceName", "sourceDescription",
         "creator", "genre", "genre_l1", "genre_l2", "created", "updated",
         "placeVisits", "playing", "favoritedCount", "favorited", "maxPlayers",
-        " price", "price", "isAllGenre", "universeAvatarType", "voiceChatEnabled",
+        "price", "isAllGenre", "universeAvatarType", "voiceChatEnabled",
     )
     public_details = {key.strip(): details[key.strip()] for key in fields if key.strip() in details}
     creator = public_details.get("creator")
