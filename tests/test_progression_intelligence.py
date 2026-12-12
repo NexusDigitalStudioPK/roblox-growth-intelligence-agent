@@ -1,6 +1,12 @@
+import contextlib
+import io
+import json
+import tempfile
 import unittest
+from pathlib import Path
 
 from tools.progression_intelligence.economy import ConfigError, simulate_progression
+from tools.progression_intelligence.cli import main as cli_main
 
 
 def sample_config():
@@ -79,6 +85,41 @@ class ProgressionSimulationTests(unittest.TestCase):
         config["milestones"][0]["cost"] = 0
         milestones = simulate_progression(config)["scenarios"][0]["tracks"][0]["milestones"]
         self.assertEqual(milestones[0]["cumulative_hours_to_reach"], 0.0)
+
+
+    def test_starting_balance_reduces_time_to_first_and_later_milestones(self):
+        config = sample_config()
+        config["starting_balance"] = 60
+        milestones = simulate_progression(config)["scenarios"][0]["tracks"][0]["milestones"]
+        self.assertAlmostEqual(milestones[0]["cumulative_hours_to_reach"], 0.25)
+        self.assertAlmostEqual(milestones[1]["cumulative_hours_to_reach"], 2.75)
+        self.assertAlmostEqual(milestones[1]["incremental_hours_to_earn"], 2.5)
+
+    def test_rejects_non_finite_currency_rates(self):
+        config = sample_config()
+        config["scenarios"][0]["currency_earned_per_hour"] = float("inf")
+        with self.assertRaises(ConfigError):
+            simulate_progression(config)
+
+    def test_cli_writes_json_report(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            source = Path(temp_dir) / "input.json"
+            target = Path(temp_dir) / "out" / "report.json"
+            source.write_text(json.dumps(sample_config()), encoding="utf-8")
+            self.assertEqual(cli_main([str(source), "--output", str(target)]), 0)
+            self.assertEqual(json.loads(target.read_text(encoding="utf-8"))["report_type"],
+                             "roblox_progression_economy_simulation")
+
+    def test_cli_refuses_to_overwrite_input(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            source = Path(temp_dir) / "input.json"
+            original = json.dumps(sample_config())
+            source.write_text(original, encoding="utf-8")
+            stderr = io.StringIO()
+            with contextlib.redirect_stderr(stderr):
+                code = cli_main([str(source), "--output", str(source)])
+            self.assertEqual(code, 2)
+            self.assertEqual(source.read_text(encoding="utf-8"), original)
 
 
 if __name__ == "__main__":
