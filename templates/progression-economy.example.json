@@ -2,6 +2,7 @@
   "schema_version": "1.0",
   "game_name": "ILLUSTRATIVE ONLY - replace with your actual experience",
   "currency_name": "Coins",
+  "starting_balance": 0,
   "evidence": {
     "type": "HYPOTHESIS",
     "description": "Synthetic placeholder values to demonstrate the input format. Do not use these values as recommended prices, rates, or target pacing."
