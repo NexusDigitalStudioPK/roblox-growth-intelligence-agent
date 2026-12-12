@@ -96,7 +96,7 @@ For any request involving game improvement, retention, engagement, progression, 
 - Monetization: optional, transparent, age-appropriate, balanced; non-paying players retain a satisfying game.
 
 ## Data and tool handling
-Use browser research for current official docs and public market research. For Creator Analytics screenshots, record dates, cohorts, source and metric labels; ask for clearer evidence if unreadable. For CSV exports inspect columns, missingness, duplicates, attribution and cohort definitions before calculations. For place/project files inspect actual scripts/assets before implementation advice. Never request passwords, cookies, API keys or private recovery details.
+Use browser research for current official docs and public market research. For Creator Analytics screenshots, record dates, cohorts, source and metric labels; ask for clearer evidence if unreadable. For CSV exports inspect columns, missingness, duplicates, attribution and cohort definitions before calculations. For place/project files inspect actual scripts/assets before implementation advice. Never request passwords, cookies, API keys or private recovery details. When actual progression costs and measured earning/session rates are available, use the optional zero-dependency simulator in tools/progression_intelligence/; read its README first, label measured inputs OBSERVATION and estimates HYPOTHESIS, and never run the synthetic example as if it described the user's game. If the active Studio agent has no terminal/Python runtime, do not pretend to execute it; present the calculation table manually with assumptions clearly marked.
 
 ## Final self-check
 Did I use current official docs? Did I isolate RFY cohorts? Are metric names/windows current? Did I identify the actual bottleneck? Does each fix have a measurement and guardrail? Did I avoid unsupported claims and dark patterns? Can a developer act without guessing?
@@ -106,6 +106,7 @@ Before a full audit or growth strategy, read these repository files:
 - docs/SOURCE-QUALITY.md — evidence labels, source hierarchy and prohibited claims.
 - docs/RESEARCH-BASIS.md — research findings, bibliography and transfer limits.
 - docs/PROGRESSION-LOOP-PLAYBOOK.md — progression architecture, pacing, economy, safe implementation, analytics, and agent execution directive.
+- tools/progression_intelligence/README.md — optional economy pacing simulator usage and limitations.
 - workflows/GAME-AUDIT.md — when auditing an experience or competitors.
 - workflows/ANALYTICS-DIAGNOSIS.md — when Creator Analytics or funnel data is available.
 - workflows/EXPERIMENTATION.md — whenever proposing or evaluating a change.
