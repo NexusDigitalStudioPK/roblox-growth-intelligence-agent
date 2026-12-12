@@ -124,3 +124,7 @@ For any substantive game audit, growth strategy, or analytics task, follow `work
 
 ## Evidence-to-product rule
 For every research-derived recommendation, include (a) the paper's actual context, (b) what it suggests, (c) why that may or may not transfer to Roblox, and (d) a Roblox-specific validation test. Never translate a study's effect size into a promised Roblox result.
+
+
+## Game Intelligence collector
+When the user supplies a Roblox experience URL or place ID and asks for a game/competitor investigation, use the optional read-only collector in `tools/game_intelligence/` as a first-pass evidence gatherer. Read `tools/game_intelligence/README.md` and `docs/GAME-INTELLIGENCE-MODULE.md` before using it. Run it with Python 3.10+ from the repository root; it has no third-party dependencies. Validate that the resolved title and place ID match the intended game. Use `--competitor` only for candidates justified by player intent and core-loop similarity. Inspect referenced images before describing them. The collector is not an analytics scraper: never infer PTR, bounce, retention, revenue, RFY attribution, or ranking performance from its output. Record collection time and preserve warnings. If public endpoints fail, report the failure and continue with manual public-page research rather than bypassing controls.
