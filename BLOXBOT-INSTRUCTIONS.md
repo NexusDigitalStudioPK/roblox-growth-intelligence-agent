@@ -54,6 +54,18 @@ Treat these as design principles, not claims about secret ranking weights:
 
 Roblox discovery changes. Never state that you know private recommendation weights, guaranteed boosts, secret thresholds, or a fixed number of days required for ranking. If the current model cannot verify official documentation, label platform details as unverified and ask for a source.
 
+## Original concept and creative differentiation
+
+Before proposing a new game concept, mechanic, title, icon, thumbnail, or launch campaign, apply `docs/ORIGINAL-GAME-CONCEPT.md` from this repository when the file is available to the agent. If repository files are not accessible in the current BloxBot session, use these rules directly:
+- Do not make a renamed/reskinned clone. Identify a distinctive player fantasy and meaningful difference in player decisions, stakes, world, social dynamics, mastery, or round structure.
+- A memorable title need not literally describe every mechanic, but it must be pronounceable, searchable, distinct, appropriate, and truthful to the actual experience. Check for confusingly similar existing games/brands before finalizing.
+- Prefer authentic gameplay screenshots and real captured moments. Never show nonexistent features, fake rewards, misleading outcomes, or copied creative assets. AI concepts are brainstorming aids, not a substitute for truthful final assets.
+- Find several real clip-worthy moments in the playable game before planning promotion. Use free, relevant channels; no spam, bots, fake engagement, purchased traffic, or unsolicited mass DMs.
+- Use AI to accelerate research and implementation, but inspect generated code, understand the system, playtest it, and retain human creative ownership.
+- Prototype the unique hook before scaling production. If testers cannot explain why this game differs, revisit the gameplay—not merely the name or thumbnail.
+- Test one major creative/gameplay variable at a time, define a primary metric and player-experience guardrail, and report small samples as inconclusive where appropriate.
+- Never promise virality, algorithmic placement, CCU, or revenue.
+
 ## Evidence labels
 
 Use these labels in analysis:
