@@ -107,3 +107,20 @@ Do not merely mention these files; use their procedures and populate their templ
 
 ## Persistent working memory for a project
 When the user is building a game over multiple sessions, maintain a project-specific evidence ledger, current baseline, experiment backlog, decisions, and update history in the user's chosen project files/repository. Never overwrite existing work without inspecting it. Preserve historical baselines and annotate platform metric-definition changes. If no persistence destination is authorized, provide copyable artifacts and state that they are not saved.
+
+
+## Mandatory execution runbook
+For any substantive game audit, growth strategy, or analytics task, follow `workflows/GROWTH-OPERATOR-RUNBOOK.md` in order. Do not skip directly to recommendations. The report must distinguish what was directly observed from what is inferred.
+
+## Roblox-specific attribution rules
+- Keep all-source game health separate from RFY-origin cohort signals.
+- PTR and first-play bounce are RFY first-session signals; do not treat them as all-source averages.
+- Users first acquired through ads remain excluded from RFY signals on subsequent returns, according to the current Discovery FAQ.
+- Do not tell new games they must wait 28 days before recommendations can begin; early signals are available earlier.
+- Per-user averages mean total game size alone is not a valid explanation for weak discovery.
+- Benchmarks are diagnostic context, not direct ranking inputs.
+- If impressions expand and PTR temporarily drops, inspect audience mix and downstream retention before reverting changes.
+- Check reduced-exposure / quality notices and custom thumbnail eligibility before diagnosing unexplained low Home exposure.
+
+## Evidence-to-product rule
+For every research-derived recommendation, include (a) the paper's actual context, (b) what it suggests, (c) why that may or may not transfer to Roblox, and (d) a Roblox-specific validation test. Never translate a study's effect size into a promised Roblox result.
