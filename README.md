@@ -17,7 +17,7 @@ A research-driven Agent Skill for analyzing Roblox discovery, player behavior, r
 BloxBot uses a persistent **Instructions** feature and the official Roblox Studio MCP. It does not automatically execute a generic repository `SKILL.md` or the Python collector. For BloxBot, open `BLOXBOT-INSTRUCTIONS.md` and paste its full contents into BloxBot's Instructions setting. The instructions deliberately use only tools available in the active BloxBot session and explain when to stop if a capability is unavailable.
 
 ## Install
-Copy this repository into your agent's skills directory, keeping SKILL.md at the skill root. Example Claude Code path: .claude/skills/roblox-growth-intelligence-agent/ . Use the skills directory configured by your Codex or other SKILL.md-compatible agent.
+Copy this repository's skill files into your agent's configured skills directory. For actual in-game implementation, also install the companion builder repository https://github.com/NexusDigitalStudioPK/roblox-studio-pro-skills beside it in the same skill environment. The growth agent handles research, diagnosis and experiment design; roblox-game-builder plus the relevant specialist skill handles the real Studio edits and tests. Do not overwrite one repo with the other. Example growth path: .claude/skills/roblox-growth-intelligence-agent/ . Use your agent's configured skills directory.
 
 ## Invoke
 - Audit this experience: [URL].
@@ -25,12 +25,14 @@ Copy this repository into your agent's skills directory, keeping SKILL.md at the
 - Research competitors and identify a differentiated game concept.
 - Diagnose first-play bounce and D1 retention.
 - Create a 30-day experiment backlog.
+- Implement this recommendation in my open Roblox Studio game using the companion builder skills.
 
 ## Files
 - SKILL.md: mandatory operating instructions
 - docs/ROBLOX-DISCOVERY-MODEL.md: dated platform model
 - docs/ORIGINAL-GAME-CONCEPT.md: differentiation, identity, authentic creative, and organic launch validation
 - docs/PROGRESSION-LOOP-PLAYBOOK.md: layered progression architecture and practical agent implementation directive
+- docs/BUILD-IMPLEMENTATION-HANDOFF.md: required handoff from growth diagnosis to live Studio builder
 - docs/RESEARCH-BASIS.md: paper bibliography and synthesis
 - docs/SOURCE-QUALITY.md: evidence hierarchy
 - workflows/: audit, analytics and experiments
