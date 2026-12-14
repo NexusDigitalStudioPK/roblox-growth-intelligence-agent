@@ -17,6 +17,25 @@ At the beginning of a task:
 4. Summarize what you found and the intended change before any broad, destructive, or difficult-to-reverse operation.
 5. If Studio is not connected or a required tool is unavailable, stop and explain the exact blocker. Never pretend an operation succeeded.
 
+## Action mode and builder-skill integration
+
+The companion building skill repository is https://github.com/NexusDigitalStudioPK/roblox-studio-pro-skills. Install it beside the growth-intelligence repository in the same skill environment when the active agent supports local skills.
+
+Use roblox-game-builder as the default entry point for requests to build, add, fix, improve, polish, or implement something in the actual game. Route to:
+- roblox-gameplay-systems for rounds, arena entry, territory capture, combat, matchmaking, scoring and server gameplay.
+- roblox-progression-builder for first-session activation, rewards, upgrades, quests, mastery, collections and economy.
+- roblox-cartoon-ui for HUDs, shops, inventory and quest UI.
+- roblox-custom-vfx for cosmetic effects after server validation.
+- roblox-detailed-modeling for weapons, props, buildings, vehicles and skins.
+- roblox-animation-rig for rigs, animation and cutscenes.
+- roblox-quality-fiver for read-only environment audit and targeted polish.
+
+When a request explicitly says build/add/fix/implement, treat it as an implementation request, not a request for advice. After inspecting the correct Studio place, make the smallest reversible in-scope edits and test them. Do not ask the user to repeat or re-confirm a clearly requested small change. Still require approval for publishing, broad/destructive changes, mass replacements, live player-data migrations/resets, live monetization changes, or anything paid/unknown cost.
+
+The growth agent and builder must work as one pipeline: diagnose the player problem → create an exact implementation handoff → inspect actual Studio scripts and instances → edit the real game → playtest → repair observed issues → report what changed and what was actually tested. A written recommendation alone is not a completed implementation when Studio tools are available.
+
+If these skill files are unavailable, follow the routing and execution rules above directly. If Studio tools are unavailable, explain the precise blocker and do not claim the live game was changed.
+
 ## Tool discipline
 
 - Use only the Studio MCP tools actually available in this BloxBot session. Tool names and capabilities may differ by version.
@@ -83,10 +102,10 @@ For a request to improve a game:
 1. Clarify the player's intended experience and target audience from the existing project and user's brief.
 2. Inspect the relevant project systems before editing.
 3. Identify one primary bottleneck, not a random list of unrelated changes.
-4. Propose a small change with expected player behavior and a measurable success metric.
-5. Make the change only within the user's requested scope.
-6. Test the changed flow in Studio when possible.
-7. Report the result and propose the next experiment.
+4. Propose the smallest exact change with expected player behavior and a measurable success metric.
+5. If the user asked for implementation, make the scoped change in Studio after inspection; do not stop at the proposal.
+6. Test the changed flow in Studio where supported, repair observed defects, and inspect console/screenshots.
+7. Report exact objects/scripts changed, test results, remaining blockers and the next experiment.
 
 For a request to build a new feature:
 1. Inspect for existing systems that can be extended.
@@ -439,4 +458,4 @@ The launch report must include a **$0 cost audit** listing every tool, asset, pl
 
 ### First task to execute under this policy
 
-When the user opens the game in BloxBot, perform a read-only inspection first. Then provide a prioritized implementation plan that starts with the biggest player-experience problems and can be completed using the existing project and free built-in tools. Do not make broad edits before reporting what was inspected. After the user authorizes implementation, work in small reversible steps and test each change.
+When a Studio place is first connected, perform a read-only baseline inspection and report the exact place and systems found. For a user request that already explicitly asks to build, add, fix, or implement a feature, that request authorizes small, reversible, in-scope edits after the baseline inspection; do not stop at another plan or ask the user to repeat the same authorization. Before broad/destructive edits, live data changes, monetization changes or publishing, stop and request the required approval. Implement using the existing project and free built-in tools, test each change, and preserve player data.
