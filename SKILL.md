@@ -78,11 +78,17 @@ Compare equivalent cohorts and sources. Separate traffic-mix changes from behavi
 9. Creator Analytics checklist.
 10. Sources with dates and confidence.
 
+## Original concept and launch differentiation
+Before concept selection, naming, creative production, or launch promotion, follow `docs/ORIGINAL-GAME-CONCEPT.md`. It prevents renamed clones, requires a meaningful player-facing differentiator, prioritizes truthful gameplay visuals, and uses authentic gameplay proof for organic promotion. Treat the Instagram Reel reference as caption/comment-derived context only; its video was not accessible, so do not claim to know its complete five-point transcript.
+
+## Progression architecture and implementation
+For any request involving game improvement, retention, engagement, progression, upgrades, quests, rewards, rebirth, or long-term goals, follow docs/PROGRESSION-LOOP-PLAYBOOK.md. The agent must inspect the current game's actual systems, select the smallest set of genre-fit loops, and provide an implementation-ready architecture. When the user explicitly asks to add progression loops and authorizes Studio edits, implement them in small reversible phases rather than stopping at generic advice. Preserve player data, validate all progression on the server, and measure outcomes with real evidence.
+
 ## Design principles
 - Concept: one-sentence player fantasy and meaningful differentiator.
 - First session: get to core action quickly; teach by doing; contextual, skippable, progressive tutorialization.
 - Loop: action → decision/challenge → feedback → reward/progression → renewed motivation.
-- Progression: short, medium and long-term goals; avoid compulsive grind.
+- Progression: use a coherent layered architecture (core, session, short/medium/long goals, meta-progression, mastery, and only genre-fit optional systems); preserve fun at the start and avoid grind. Follow docs/PROGRESSION-LOOP-PLAYBOOK.md.
 - Social: meaningful optional co-play, party joining, invites, cooperation or competition when genre-fit is real.
 - Updates: add real player value; do not update solely to manufacture a ranking event.
 - Performance: crashes, loading, networking and device compatibility are growth problems.
@@ -90,7 +96,7 @@ Compare equivalent cohorts and sources. Separate traffic-mix changes from behavi
 - Monetization: optional, transparent, age-appropriate, balanced; non-paying players retain a satisfying game.
 
 ## Data and tool handling
-Use browser research for current official docs and public market research. For Creator Analytics screenshots, record dates, cohorts, source and metric labels; ask for clearer evidence if unreadable. For CSV exports inspect columns, missingness, duplicates, attribution and cohort definitions before calculations. For place/project files inspect actual scripts/assets before implementation advice. Never request passwords, cookies, API keys or private recovery details.
+Use browser research for current official docs and public market research. For Creator Analytics screenshots, record dates, cohorts, source and metric labels; ask for clearer evidence if unreadable. For CSV exports inspect columns, missingness, duplicates, attribution and cohort definitions before calculations. For place/project files inspect actual scripts/assets before implementation advice. Never request passwords, cookies, API keys or private recovery details. When actual progression costs and measured earning/session rates are available, use the optional zero-dependency simulator in tools/progression_intelligence/; read its README first, label measured inputs OBSERVATION and estimates HYPOTHESIS, and never run the synthetic example as if it described the user's game. If the active Studio agent has no terminal/Python runtime, do not pretend to execute it; present the calculation table manually with assumptions clearly marked.
 
 ## Final self-check
 Did I use current official docs? Did I isolate RFY cohorts? Are metric names/windows current? Did I identify the actual bottleneck? Does each fix have a measurement and guardrail? Did I avoid unsupported claims and dark patterns? Can a developer act without guessing?
@@ -99,6 +105,9 @@ Before a full audit or growth strategy, read these repository files:
 - docs/ROBLOX-DISCOVERY-MODEL.md — current Roblox-specific discovery and metric definitions.
 - docs/SOURCE-QUALITY.md — evidence labels, source hierarchy and prohibited claims.
 - docs/RESEARCH-BASIS.md — research findings, bibliography and transfer limits.
+- docs/PROGRESSION-LOOP-PLAYBOOK.md — progression architecture, pacing, economy, safe implementation, analytics, and agent execution directive.
+- docs/BUILD-IMPLEMENTATION-HANDOFF.md — routes growth decisions to actual Studio implementation.
+- tools/progression_intelligence/README.md — optional economy pacing simulator usage and limitations.
 - workflows/GAME-AUDIT.md — when auditing an experience or competitors.
 - workflows/ANALYTICS-DIAGNOSIS.md — when Creator Analytics or funnel data is available.
 - workflows/EXPERIMENTATION.md — whenever proposing or evaluating a change.
@@ -108,6 +117,32 @@ Do not merely mention these files; use their procedures and populate their templ
 ## Persistent working memory for a project
 When the user is building a game over multiple sessions, maintain a project-specific evidence ledger, current baseline, experiment backlog, decisions, and update history in the user's chosen project files/repository. Never overwrite existing work without inspecting it. Preserve historical baselines and annotate platform metric-definition changes. If no persistence destination is authorized, provide copyable artifacts and state that they are not saved.
 
+
+## Build implementation handoff — mandatory when user asks for changes
+
+This repository diagnoses and designs growth changes. The companion builder repository performs the actual Roblox Studio implementation:
+
+https://github.com/NexusDigitalStudioPK/roblox-studio-pro-skills
+
+Install both repositories' skill folders in the same agent skill environment. Read docs/BUILD-IMPLEMENTATION-HANDOFF.md for responsibility split, routing, required implementation packet, safety boundaries and reporting.
+
+**Intent routing:**
+- Research/audit/strategy request: use this growth skill and do not edit the place unless asked.
+- Explicit request to build, add, fix, improve or implement a feature: do not stop at recommendations. Route to roblox-game-builder/SKILL.md, then load the relevant specialist:
+  - roblox-gameplay-systems for rounds, territory capture, combat, matchmaking, score and game mechanics.
+  - roblox-progression-builder for onboarding, upgrades, quests, economy, mastery, unlocks and prestige.
+  - roblox-cartoon-ui for HUD, shop, inventory and quest presentation.
+  - roblox-custom-vfx for cosmetic feedback after server validation.
+  - roblox-detailed-modeling for 3D assets and skins.
+  - roblox-animation-rig for rigs, animation and cutscenes.
+  - roblox-quality-fiver for map/environment audit and polish.
+
+The builder must inspect the real Studio place and scripts, use the current tool schemas and correct studio_id, implement the requested scoped change, playtest it, inspect output/screenshots, repair observed defects and report exact paths changed. The explicit user request authorizes small reversible in-scope changes after inspection. It does not authorize publishing, destructive mass edits, live data resets/migrations, live monetization changes, paid actions or broad replacements; seek approval for those.
+
+If the active agent cannot access Studio or the relevant specialist skill, state the exact blocker and do not claim an in-game edit. Continue with a code/repository deliverable only where it is useful and label the live Studio change as BLOCKED.
+
+### Specialist-skill discovery rule
+The builder repo is separate from this repository. Do not assume a path such as ./roblox-game-builder/SKILL.md exists relative to the growth skill's own folder. When the task is routed to a builder skill, search the active agent's installed skill registry/catalog for the exact skill name (roblox-game-builder, roblox-gameplay-systems, roblox-progression-builder, etc.) and load that skill using the environment's documented skill mechanism. If the active agent has no skill loader, inspect its configured skill roots or use the companion repository's documented skill file only if repository access is actually available. Never claim a skill was loaded when it was not. If it cannot be accessed, state the blocker and still provide the concrete implementation handoff packet; do not ask the user to repeat the same request.
 
 ## Mandatory execution runbook
 For any substantive game audit, growth strategy, or analytics task, follow `workflows/GROWTH-OPERATOR-RUNBOOK.md` in order. Do not skip directly to recommendations. The report must distinguish what was directly observed from what is inferred.

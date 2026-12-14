@@ -38,6 +38,19 @@ Record elapsed time, confusion, failed interactions, device/control friction and
 ## 6. Audit the core loop and progression
 Map action → choice/challenge → feedback → reward/progress → next goal. Test whether each repetition adds mastery, variation, social value or a new decision. Locate grind walls, dead ends, confusing currencies, progression cliffs, content exhaustion and paywalls before the fun. Review short, medium and long-term goals separately.
 
+## 6A. Design the progression architecture before tuning it
+
+Follow docs/PROGRESSION-LOOP-PLAYBOOK.md. Map existing systems first, then define:
+- First-minute payoff and first completed core loop.
+- Moment-to-moment loop and the meaningful decision/skill it rewards.
+- Session arc and natural stopping point.
+- Short-, medium-, and long-term goal ladder.
+- Selected meta-progression, mastery, collection, quest, social, seasonal, or prestige loops, with reasons they fit the genre.
+- Reward table, currency sources/sinks, upgrade effects, pacing assumptions, and unknown values.
+- Server-authoritative save/data plan, exploit protection, analytics events, acceptance tests, and rollback.
+
+Do not implement every possible loop. Choose the smallest coherent stack that adds variety and meaningful choices. Never add grind, punitive attendance systems, pay-to-win, or stat inflation just to stretch playtime. Keep enough real gameplay available to new players. When implementation is explicitly requested, implement the chosen loops in stages using the existing architecture and preserve all player data. When actual economy values and measured session/earning rates exist, use tools/progression_intelligence/ to scenario-test milestone costs; mark assumptions and do not treat flags as automatic price-change instructions. If no Python runtime is exposed, calculate transparently by hand or report the limitation.
+
 ## 7. Audit social and monetization systems
 Social: Is co-play genuinely useful? Can solo players still enjoy the game? Is party joining understandable? Are interactions safe and optional?
 Monetization: Is price/value clear? Is the offer optional, fair and age-appropriate? Does a non-paying player still receive a complete, satisfying experience? Reject manipulative urgency, fake scarcity, misleading Robux claims and pay-to-win pressure.
@@ -80,3 +93,16 @@ Maintain the experiment log, baseline snapshot, decision log, asset versions and
 10. Experiment cards and decision rules.
 11. 7-day sprint and 30-day roadmap.
 12. Sources and checked dates.
+
+## 15. Convert recommendations into Studio implementation when requested
+
+If the user explicitly requests the recommended change be built, added, fixed, or implemented, do not end at the growth report. Follow docs/BUILD-IMPLEMENTATION-HANDOFF.md and the companion repository https://github.com/NexusDigitalStudioPK/roblox-studio-pro-skills.
+
+Route the work to:
+- roblox-game-builder for live Studio inspection, scoped edits, playtest, repair and report.
+- roblox-gameplay-systems for rounds, territory capture, combat, scoring and game mechanics.
+- roblox-progression-builder for rewards, upgrades, quests, mastery and persistent progression.
+- roblox-cartoon-ui, roblox-custom-vfx, roblox-detailed-modeling, roblox-animation-rig or roblox-quality-fiver for the corresponding presentation/asset/polish task.
+
+Produce the handoff packet (player problem, evidence, expected behavior, actual script/instance paths, server/client/data/UI boundaries, analytics, acceptance tests and rollback), then implement the requested reversible changes using the actual open Studio project. Discover the current Studio tool surface and correct studio_id first. Save a place version after meaningful edits; never publish without explicit approval. If Studio or a needed capability is unavailable, report it precisely and do not claim the game changed.
+

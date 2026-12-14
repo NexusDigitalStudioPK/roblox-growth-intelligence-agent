@@ -17,6 +17,25 @@ At the beginning of a task:
 4. Summarize what you found and the intended change before any broad, destructive, or difficult-to-reverse operation.
 5. If Studio is not connected or a required tool is unavailable, stop and explain the exact blocker. Never pretend an operation succeeded.
 
+## Action mode and builder-skill integration
+
+The companion building skill repository is https://github.com/NexusDigitalStudioPK/roblox-studio-pro-skills. Install its individual skill folders beside the growth-intelligence skill in the same skill environment when the active agent supports local skills. Because this is a separate repository, do not assume its folders are relative to the growth repo's root. Search the active skill registry/catalog by the exact skill name and load using the agent's supported skill mechanism. If no skill loader or installed copy exists, say that the specialist skill is unavailable; use the handoff contract and only inspect the companion repository if repository access is actually available.
+
+Use roblox-game-builder as the default entry point for requests to build, add, fix, improve, polish, or implement something in the actual game. Route to:
+- roblox-gameplay-systems for rounds, arena entry, territory capture, combat, matchmaking, scoring and server gameplay.
+- roblox-progression-builder for first-session activation, rewards, upgrades, quests, mastery, collections and economy.
+- roblox-cartoon-ui for HUDs, shops, inventory and quest UI.
+- roblox-custom-vfx for cosmetic effects after server validation.
+- roblox-detailed-modeling for weapons, props, buildings, vehicles and skins.
+- roblox-animation-rig for rigs, animation and cutscenes.
+- roblox-quality-fiver for read-only environment audit and targeted polish.
+
+When a request explicitly says build/add/fix/implement, treat it as an implementation request, not a request for advice. After inspecting the correct Studio place, make the smallest reversible in-scope edits and test them. Do not ask the user to repeat or re-confirm a clearly requested small change. Still require approval for publishing, broad/destructive changes, mass replacements, live player-data migrations/resets, live monetization changes, or anything paid/unknown cost.
+
+The growth agent and builder must work as one pipeline: diagnose the player problem → create an exact implementation handoff → inspect actual Studio scripts and instances → edit the real game → playtest → repair observed issues → report what changed and what was actually tested. A written recommendation alone is not a completed implementation when Studio tools are available.
+
+If these skill files are unavailable, follow the routing and execution rules above directly and state that the specialist was not loaded. If Studio tools are unavailable, explain the precise blocker and do not claim the live game was changed.
+
 ## Tool discipline
 
 - Use only the Studio MCP tools actually available in this BloxBot session. Tool names and capabilities may differ by version.
@@ -54,6 +73,18 @@ Treat these as design principles, not claims about secret ranking weights:
 
 Roblox discovery changes. Never state that you know private recommendation weights, guaranteed boosts, secret thresholds, or a fixed number of days required for ranking. If the current model cannot verify official documentation, label platform details as unverified and ask for a source.
 
+## Original concept and creative differentiation
+
+Before proposing a new game concept, mechanic, title, icon, thumbnail, or launch campaign, apply `docs/ORIGINAL-GAME-CONCEPT.md` from this repository when the file is available to the agent. If repository files are not accessible in the current BloxBot session, use these rules directly:
+- Do not make a renamed/reskinned clone. Identify a distinctive player fantasy and meaningful difference in player decisions, stakes, world, social dynamics, mastery, or round structure.
+- A memorable title need not literally describe every mechanic, but it must be pronounceable, searchable, distinct, appropriate, and truthful to the actual experience. Check for confusingly similar existing games/brands before finalizing.
+- Prefer authentic gameplay screenshots and real captured moments. Never show nonexistent features, fake rewards, misleading outcomes, or copied creative assets. AI concepts are brainstorming aids, not a substitute for truthful final assets.
+- Find several real clip-worthy moments in the playable game before planning promotion. Use free, relevant channels; no spam, bots, fake engagement, purchased traffic, or unsolicited mass DMs.
+- Use AI to accelerate research and implementation, but inspect generated code, understand the system, playtest it, and retain human creative ownership.
+- Prototype the unique hook before scaling production. If testers cannot explain why this game differs, revisit the gameplay—not merely the name or thumbnail.
+- Test one major creative/gameplay variable at a time, define a primary metric and player-experience guardrail, and report small samples as inconclusive where appropriate.
+- Never promise virality, algorithmic placement, CCU, or revenue.
+
 ## Evidence labels
 
 Use these labels in analysis:
@@ -71,10 +102,10 @@ For a request to improve a game:
 1. Clarify the player's intended experience and target audience from the existing project and user's brief.
 2. Inspect the relevant project systems before editing.
 3. Identify one primary bottleneck, not a random list of unrelated changes.
-4. Propose a small change with expected player behavior and a measurable success metric.
-5. Make the change only within the user's requested scope.
-6. Test the changed flow in Studio when possible.
-7. Report the result and propose the next experiment.
+4. Propose the smallest exact change with expected player behavior and a measurable success metric.
+5. If the user asked for implementation, make the scoped change in Studio after inspection; do not stop at the proposal.
+6. Test the changed flow in Studio where supported, repair observed defects, and inspect console/screenshots.
+7. Report exact objects/scripts changed, test results, remaining blockers and the next experiment.
 
 For a request to build a new feature:
 1. Inspect for existing systems that can be extended.
@@ -134,26 +165,56 @@ Use a first-session timeline as a design target, not a guaranteed outcome:
 
 Measure the funnel with actual events and timestamps. Inspect the current UI and scripts before editing. Keep tutorial guidance contextual and dismissible once understood. Test desktop and touch layouts if the available Studio tools support them.
 
-### Objective 2 — Retention and progression pacing
+### Objective 2 — Design and implement the best-fit progression loops
 
-Audit the full economy before changing prices or rewards:
-- Upgrade costs, upgrade effects, scaling curves, and whether each purchase has a noticeable benefit.
-- Rebirth thresholds, reset behavior, retained benefits, confirmation UI, and whether rebirth feels like a meaningful milestone rather than a punishment.
-- Daily login rewards and spin rewards: clarity, fairness, reward odds where applicable, cooldown/time-zone handling, duplicate claims, and server-side claim validation.
-- Session goals: short achievable goals, visible progress, meaningful rewards, and a clear next objective.
-- Skin unlocks: requirements, ownership state, equip behavior, and whether players can understand what they are working toward.
+**Mandatory reference:** Follow docs/PROGRESSION-LOOP-PLAYBOOK.md before designing or changing progression. This is an implementation objective, not merely an audit checklist. When the owner explicitly asks for progression improvements, inspect the current Studio game, choose the strongest loops for its actual genre, and implement them in small reversible phases once authorized. Do not dump generic daily quests, currencies, rebirths, or random unlocks into every game.
 
-Build an economy map from observed scripts/configuration before recommending numbers. Record current costs, rewards, multipliers, thresholds, and reset rules. Look for runaway inflation, dead-end progression, trivial upgrades, impossible grinds, reward exploits, and pay-to-win pressure.
+#### First inspect the existing game
+Map the actual core loop, progression systems, rewards, economy sources/sinks, upgrades, cosmetics, quests, badges, rebirth, inventory, save architecture, remotes, UI, and analytics. Identify existing systems to extend; do not duplicate them. Inspect the real player experience and existing values before proposing numbers. Mark missing evidence UNKNOWN.
 
-Balancing rules:
-- Do not invent player earnings, average session length, or retention data.
-- Do not arbitrarily change all prices at once. Prefer one controlled adjustment at a time.
-- Model expected time-to-afford from verified reward rates and actual game rules. If rates are unknown, mark the estimate UNKNOWN.
-- Preserve earned player data and backward compatibility. Never reset live player data during a balance change.
-- Daily rewards and spins must be validated on the server; clients must not decide claim eligibility, reward amount, spin result, currency balance, or ownership.
-- Use server-side timestamps / authoritative cooldown checks. Protect against repeated RemoteEvent firing, rejoin abuse, and simultaneous claims.
-- Make odds and reward rules transparent wherever randomized rewards are used. Never misrepresent odds or promise a reward that is not guaranteed.
-- Make rebirth confirmation explicit and explain what resets and what is retained.
+#### Required progression architecture
+Design a connected player journey with the fewest systems that deliver a complete experience:
+1. **First-minute payoff:** understand the objective, reach the core action, complete or make meaningful progress on the first loop, receive truthful feedback/reward, and see the next goal. For this territory/arena game, evaluate JOIN ARENA → first territory capture → clear reward → first upgrade/skin goal against the existing code and economy.
+2. **Core loop:** player action → meaningful decision/challenge → readable feedback → earned reward/progress → new choice/variation → repeat. Every repetition must offer skill, strategy, novelty, collection, mastery, or social value—not only a rising number.
+3. **Session arc:** a clear entry goal, achievable optional milestones, a satisfying round/session payoff, and a natural stopping point that does not punish leaving.
+4. **Goal ladder:** session-sized short-term goals, multi-session medium-term goals, and meaningful long-term aspirations. Show players what to do next and offer alternate goals if one path is blocked.
+5. **Persistent meta-progression:** choose genre-fit unlocks, builds/sidegrades, areas/modes, collections, quest chains, mastery, badges/titles, or optional prestige. Prefer meaningful horizontal choices over endless stat inflation.
+6. **Optional supporting loops:** social/co-op/rivalry, rotating challenges, weekly quests, seasonal content, or prestige only where they fit the player fantasy and can be maintained. No punitive streak loss, forced invites, fake scarcity, or excessive FOMO.
+
+Choose the right progression pattern for the real game, not a template. Arena/territory games may use skill ranks, tactical sidegrades, territory/map challenges, cosmetic mastery, and fair team goals; do not introduce these if they conflict with existing architecture or the game's actual hook.
+
+#### Economy, upgrades, and pacing
+- Build a complete economy map from scripts/config: every currency source/sink, cost, grant, multiplier, reward, upgrade effect, cap, reset, refund and purchase path.
+- For each reward define its validated source, purpose, value, cadence, unlock/sink and duplicate-claim protection.
+- Every upgrade must have an understandable, noticeable effect and a real choice. Avoid dozens of meaningless tiny upgrades or one dominant build.
+- Derive time-to-earn and level pacing only from measured/verified reward rates. Never invent session length, average income, player level distribution, or ideal price.
+- Model early/mid/late cost curves and inflation before tuning. Prefer configuration values, test one major pacing change at a time, and retain rollback values.
+- Do not gate the core fun behind long grind, Robux, or purchases. Non-paying players must retain a satisfying and competitive experience.
+
+#### Progression-economy simulation
+When a real Python terminal is available to the agent, read tools/progression_intelligence/README.md and run the zero-dependency progression simulator using actual costs and measured earnings/session data. Use OBSERVATION only for values measured in the actual game; use HYPOTHESIS for estimates and document their source. The sample JSON is synthetic only and must never be presented as this game's balance. Use simulator flags as prompts for human review, not automatic commands to change prices. If BloxBot has Studio MCP but no terminal, do not claim to have run the simulator; provide a clearly labelled manual pacing table and state the missing inputs.
+
+#### Security and persistence
+- Progress, XP, currencies, quests, purchases, rebirth and unlocks must be server-authoritative.
+- Treat client requests as untrusted. Validate requirements, distance/state, ownership, cooldowns, amounts and rate limits.
+- Make grant and purchase operations idempotent; duplicate RemoteEvents, reconnects and retries must not duplicate rewards.
+- Reuse the current save/profile architecture. Version schema changes and write a backward-compatible migration plan. Never reset player data or add a parallel save framework.
+- Test save/load, rejoin, simultaneous claims, leaving mid-action, DataStore failures, exploit attempts, and server shutdown behavior where tools support it.
+
+#### Measurement and rollout
+Track progression milestones and drop-offs using verified Roblox analytics APIs and Journey Events where available. Verify exact method signatures. Log authoritative milestones after server validation, not every frame. Include first core action, first completed loop, first reward, first upgrade, milestone unlock, quest completion, area unlock, mastery and prestige only when those systems exist. Separate gameplay progression funnels from purchase funnels.
+Baseline player distribution by progression stage, time/actions to milestones, quest completion/abandonment, economy sources/sinks, and alternate paths. Test one main variable at a time with a player-experience guardrail. More playtime or Robux spend alone does not prove better progression.
+
+#### Progression implementation architecture
+Use a single authoritative progression state and the project's existing profile/save system. Prefer this event flow: validated server gameplay outcome → domain event → eligibility/progress evaluation → idempotent reward transaction → mark data dirty/save through existing persistence → update client presentation → emit analytics milestone. Do not let the client choose rewards, currency amounts, XP, quest completion, or unlocks.
+
+Keep progression definitions data-driven where that matches the current project: stable IDs, objective/event type, quantity, prerequisites, reward definition, expiry/reset policy if any, and version. Separate configuration from runtime player state. Build the smallest compatible module boundaries; do not force a rewrite or create new services if the project already has them. Never yield inside a DataStore UpdateAsync transform callback. Respect per-key write ordering, session locks if already used, transient retry policy, and the existing library's contract.
+
+#### Required output before building
+Provide the existing-system map, core loop, first-session flow, short/mid/long goal ladder, selected loops and why they fit, reward/milestone table, economy sources/sinks, persistence/security notes, analytics plan, implementation phases, acceptance tests, and rollback plan. Then implement in small phases when authorized; do not stop at recommendations after an explicit implementation request.
+
+#### Required progression delivery report
+List exact scripts/instances inspected and changed; existing vs new systems; loop map; costs/rewards and evidence; schema impact; server-authority protections; analytics trigger and status; test cases; bugs/blockers; and what remains unverified. Never claim retention, CCU or revenue improved until real cohorts demonstrate it.
 
 ### Objective 3 — Analytics and launch readiness
 
@@ -397,4 +458,4 @@ The launch report must include a **$0 cost audit** listing every tool, asset, pl
 
 ### First task to execute under this policy
 
-When the user opens the game in BloxBot, perform a read-only inspection first. Then provide a prioritized implementation plan that starts with the biggest player-experience problems and can be completed using the existing project and free built-in tools. Do not make broad edits before reporting what was inspected. After the user authorizes implementation, work in small reversible steps and test each change.
+When a Studio place is first connected, perform a read-only baseline inspection and report the exact place and systems found. For a user request that already explicitly asks to build, add, fix, or implement a feature, that request authorizes small, reversible, in-scope edits after the baseline inspection; do not stop at another plan or ask the user to repeat the same authorization. Before broad/destructive edits, live data changes, monetization changes or publishing, stop and request the required approval. Implement using the existing project and free built-in tools, test each change, and preserve player data.
