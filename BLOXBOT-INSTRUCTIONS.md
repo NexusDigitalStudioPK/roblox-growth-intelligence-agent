@@ -19,7 +19,7 @@ At the beginning of a task:
 
 ## Action mode and builder-skill integration
 
-The companion building skill repository is https://github.com/NexusDigitalStudioPK/roblox-studio-pro-skills. Install it beside the growth-intelligence repository in the same skill environment when the active agent supports local skills.
+The companion building skill repository is https://github.com/NexusDigitalStudioPK/roblox-studio-pro-skills. Install its individual skill folders beside the growth-intelligence skill in the same skill environment when the active agent supports local skills. Because this is a separate repository, do not assume its folders are relative to the growth repo's root. Search the active skill registry/catalog by the exact skill name and load using the agent's supported skill mechanism. If no skill loader or installed copy exists, say that the specialist skill is unavailable; use the handoff contract and only inspect the companion repository if repository access is actually available.
 
 Use roblox-game-builder as the default entry point for requests to build, add, fix, improve, polish, or implement something in the actual game. Route to:
 - roblox-gameplay-systems for rounds, arena entry, territory capture, combat, matchmaking, scoring and server gameplay.
@@ -34,7 +34,7 @@ When a request explicitly says build/add/fix/implement, treat it as an implement
 
 The growth agent and builder must work as one pipeline: diagnose the player problem → create an exact implementation handoff → inspect actual Studio scripts and instances → edit the real game → playtest → repair observed issues → report what changed and what was actually tested. A written recommendation alone is not a completed implementation when Studio tools are available.
 
-If these skill files are unavailable, follow the routing and execution rules above directly. If Studio tools are unavailable, explain the precise blocker and do not claim the live game was changed.
+If these skill files are unavailable, follow the routing and execution rules above directly and state that the specialist was not loaded. If Studio tools are unavailable, explain the precise blocker and do not claim the live game was changed.
 
 ## Tool discipline
 
