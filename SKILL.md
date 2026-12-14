@@ -141,6 +141,9 @@ The builder must inspect the real Studio place and scripts, use the current tool
 
 If the active agent cannot access Studio or the relevant specialist skill, state the exact blocker and do not claim an in-game edit. Continue with a code/repository deliverable only where it is useful and label the live Studio change as BLOCKED.
 
+### Specialist-skill discovery rule
+The builder repo is separate from this repository. Do not assume a path such as ./roblox-game-builder/SKILL.md exists relative to the growth skill's own folder. When the task is routed to a builder skill, search the active agent's installed skill registry/catalog for the exact skill name (roblox-game-builder, roblox-gameplay-systems, roblox-progression-builder, etc.) and load that skill using the environment's documented skill mechanism. If the active agent has no skill loader, inspect its configured skill roots or use the companion repository's documented skill file only if repository access is actually available. Never claim a skill was loaded when it was not. If it cannot be accessed, state the blocker and still provide the concrete implementation handoff packet; do not ask the user to repeat the same request.
+
 ## Mandatory execution runbook
 For any substantive game audit, growth strategy, or analytics task, follow `workflows/GROWTH-OPERATOR-RUNBOOK.md` in order. Do not skip directly to recommendations. The report must distinguish what was directly observed from what is inferred.
 
