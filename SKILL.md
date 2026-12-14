@@ -106,6 +106,7 @@ Before a full audit or growth strategy, read these repository files:
 - docs/SOURCE-QUALITY.md — evidence labels, source hierarchy and prohibited claims.
 - docs/RESEARCH-BASIS.md — research findings, bibliography and transfer limits.
 - docs/PROGRESSION-LOOP-PLAYBOOK.md — progression architecture, pacing, economy, safe implementation, analytics, and agent execution directive.
+- docs/BUILD-IMPLEMENTATION-HANDOFF.md — routes growth decisions to actual Studio implementation.
 - tools/progression_intelligence/README.md — optional economy pacing simulator usage and limitations.
 - workflows/GAME-AUDIT.md — when auditing an experience or competitors.
 - workflows/ANALYTICS-DIAGNOSIS.md — when Creator Analytics or funnel data is available.
@@ -116,6 +117,29 @@ Do not merely mention these files; use their procedures and populate their templ
 ## Persistent working memory for a project
 When the user is building a game over multiple sessions, maintain a project-specific evidence ledger, current baseline, experiment backlog, decisions, and update history in the user's chosen project files/repository. Never overwrite existing work without inspecting it. Preserve historical baselines and annotate platform metric-definition changes. If no persistence destination is authorized, provide copyable artifacts and state that they are not saved.
 
+
+## Build implementation handoff — mandatory when user asks for changes
+
+This repository diagnoses and designs growth changes. The companion builder repository performs the actual Roblox Studio implementation:
+
+https://github.com/NexusDigitalStudioPK/roblox-studio-pro-skills
+
+Install both repositories' skill folders in the same agent skill environment. Read docs/BUILD-IMPLEMENTATION-HANDOFF.md for responsibility split, routing, required implementation packet, safety boundaries and reporting.
+
+**Intent routing:**
+- Research/audit/strategy request: use this growth skill and do not edit the place unless asked.
+- Explicit request to build, add, fix, improve or implement a feature: do not stop at recommendations. Route to roblox-game-builder/SKILL.md, then load the relevant specialist:
+  - roblox-gameplay-systems for rounds, territory capture, combat, matchmaking, score and game mechanics.
+  - roblox-progression-builder for onboarding, upgrades, quests, economy, mastery, unlocks and prestige.
+  - roblox-cartoon-ui for HUD, shop, inventory and quest presentation.
+  - roblox-custom-vfx for cosmetic feedback after server validation.
+  - roblox-detailed-modeling for 3D assets and skins.
+  - roblox-animation-rig for rigs, animation and cutscenes.
+  - roblox-quality-fiver for map/environment audit and polish.
+
+The builder must inspect the real Studio place and scripts, use the current tool schemas and correct studio_id, implement the requested scoped change, playtest it, inspect output/screenshots, repair observed defects and report exact paths changed. The explicit user request authorizes small reversible in-scope changes after inspection. It does not authorize publishing, destructive mass edits, live data resets/migrations, live monetization changes, paid actions or broad replacements; seek approval for those.
+
+If the active agent cannot access Studio or the relevant specialist skill, state the exact blocker and do not claim an in-game edit. Continue with a code/repository deliverable only where it is useful and label the live Studio change as BLOCKED.
 
 ## Mandatory execution runbook
 For any substantive game audit, growth strategy, or analytics task, follow `workflows/GROWTH-OPERATOR-RUNBOOK.md` in order. Do not skip directly to recommendations. The report must distinguish what was directly observed from what is inferred.
