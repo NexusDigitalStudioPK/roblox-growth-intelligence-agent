@@ -52,7 +52,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.output:
         target = Path(args.output)
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(rendered + "\\n", encoding="utf-8")
+        target.write_text(rendered + "\n", encoding="utf-8")
     else:
         print(rendered)
 
